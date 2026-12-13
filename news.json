@@ -1,5 +1,213 @@
 [
   {
+    "title": "Do Vehicle Owners Still Need to Pay Traffic Fines After Autonomous Driving Is Legalized? - eu.36kr.com",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBzcmlKMG02cGk1ZG1SVjZ0c1dJY1Z6bWRsZWY0VTgyeFI5eEExUnpwOXRNTjZaX0ZRVHJqbWZtQzY0b1ZleTRGTFdQd3haRDQ1Z3Fr?oc=5",
+    "source": "eu.36kr.com",
+    "category": "REGULATION",
+    "published": "Sun, 30 Aug 2026 07:00:00 GMT",
+    "fetched_at": "2026-12-13T20:47:38.858693+00:00"
+  },
+  {
+    "title": "Autonomous-driving rules, global coordination to take center stage at Beijing conference - China Daily Global Edition",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNZDZyZXpsQkFxSm9YRFQzNTlaS1RhMXJaNEtDQ19oSVdzeFN2OWtadUZuRnNjcnFTRWRvSGFOSmlnYjJIc09fLU42SVE1Q1IzTjVJMjBkMlNWX0tzQVItSTF6WXlwRmRVUlBMV2hUUjFWY2wyeVNmSzJOQVM1US1NekZR?oc=5",
+    "source": "China Daily Global Edition",
+    "category": "REGULATION",
+    "published": "Tue, 29 Sep 2026 07:00:00 GMT",
+    "fetched_at": "2026-12-13T20:47:38.858673+00:00"
+  },
+  {
+    "title": "Tesla recalls 20,349 cars after NHTSA rejects its headlight defence - The Next Web",
+    "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQT2hrV0hUVVlfbW1hSTJneTktd3U0UUNoakU5c1JJbXZqdWs5anJNX1JDeW52Y213RDlraVVqaUZ3X3VoaXZLLWIyb252ZGFodnc3RE9hSzVOY3NPcFpmOFhfaURGMUp6c29ETVpQcVZuaXNVa0R0QVhZWmZmYlNvdnNCaw?oc=5",
+    "source": "The Next Web",
+    "category": "SAFETY",
+    "published": "Wed, 12 Aug 2026 07:00:00 GMT",
+    "fetched_at": "2026-12-13T20:47:38.369026+00:00"
+  },
+  {
+    "title": "America Is About to See Way More Driverless Cars - The Atlantic",
+    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPdFJ2RGdPVHdaUEVISzJCNDdJOXhYLWF1WDJES05FRVgxbmF1Sy1BQ2l6NmlPRXpNcjFCSk5xWHZOWXZPVzRpdFl3c1BBVHA5dnUtSXFWSUo0SElHcVlzejZYclRkclF0ZzNoeFE1bi1tNlVlVWJiRGxMWGliUjNINmlIVTR0M1pQLTBWLWZPOTIxRnlZLWlWVEVSOFQ1MDBUZjFtc0pfNmNUR1RXWTEwU2F2Vk9XZw?oc=5",
+    "source": "The Atlantic",
+    "category": "MONETIZATION",
+    "published": "Mon, 16 Oct 2023 07:00:00 GMT",
+    "fetched_at": "2026-12-13T20:47:37.094216+00:00"
+  },
+  {
+    "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot - TechCrunch",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTE1mWGdYcFlzeTJLUGlockd3dmwybXBRSXNZTHlLUkl1UGF2R1VBOGRNc0V1Wng5ajBIN1NuWmZqSi1pM2Ftbk9BQnItZmtLaTUta0RGZXQ4TmVTcWppYlNER24yUzkzby1QbDVfTWhKaS1NbF9ROUUzR1dYVEIxYW8zd1pIVGNDWlRhOFV3MGRqY1hKSmhxLTVfQjZhLVdjTWtv?oc=5",
+    "source": "TechCrunch",
+    "category": "CYBERCAB",
+    "published": "Sat, 12 Dec 2026 00:11:21 GMT",
+    "fetched_at": "2026-12-13T20:47:36.674265+00:00"
+  },
+  {
+    "title": "Nobody Can Agree On What A Robotaxi Should Look Like - Yahoo Autos",
+    "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOejlobkhXSzlzS2dNNkF5U2dNeDRPQWpTUTc2aXVfX1lDV01MRkFLZUpWazhfZVk0SUgybWIwcGVxRnVWRk9FakNkTjVMREc2X2VscjdFTUtia1AtNUhzbGl2TjhUcEVfZEpSaXNrTUg1SXBPbzJxV0Jwcno2NUlVMlhzcElCc2lWb2c1S1M1RWhhQWE1UklKMw?oc=5",
+    "source": "Yahoo Autos",
+    "category": "CYBERCAB",
+    "published": "Sat, 12 Dec 2026 13:30:00 GMT",
+    "fetched_at": "2026-12-13T20:47:36.211014+00:00"
+  },
+  {
+    "title": "U.S. Waymo Has an Overwhelming Driving-Data Edge; China's Pony Has Far Greater Price Competitiveness - 매일경제",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9WVFoyWXpFSDBnWEJPVVNsMmJvcExLcVBxMXB1SHFJMFNrOHYwalVvUG1JY19XX0VMbC1OZTRiZGJzNnZLd19QVU1qbTY4MjZNNzhJ?oc=5",
+    "source": "매일경제",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 08:29:52 GMT",
+    "fetched_at": "2026-12-13T20:47:36.210990+00:00"
+  },
+  {
+    "title": "‘China’s Waymo’ With About 3,000 Robotaxis Takes to Downtown Guangzhou’s Alleys - 매일경제",
+    "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9ucG9oZ19SSXVBcW1qYXdicERFNmg3N2RKUUpRckV0cWhUQk1yZDM5bUxyUWlJTUNEN1owQTg1eGZqNmk1cENWRHh5ZXpyX3N5Z3Jv?oc=5",
+    "source": "매일경제",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 08:33:17 GMT",
+    "fetched_at": "2026-12-13T20:47:36.210963+00:00"
+  },
+  {
+    "title": "Tesla’s Robotaxi Promises “More Cars, Less $” as Its Dallas Zone Grows 83.5% - TIKR.com",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOSjNNd0p0b2wxLUVzc29wZktJdTlwbnVXeG1HX1gxZElHdjR2UUtrYWVpR2tQQ3ZQRG03OEh3aVMwUlBuR0c3U19PMG9XSENtWnItUnNjQlkyV3B5TlJ0Q0pBbWMzOFBGeXFNY1l3S1AwN1NheHhFT2pmVmN6c2VpRUtEbm54aFluUk9kdThtcTI2WXRKMllpUXgzVQ?oc=5",
+    "source": "TIKR.com",
+    "category": "CYBERCAB",
+    "published": "Fri, 27 Nov 2026 11:29:44 GMT",
+    "fetched_at": "2026-12-13T20:47:35.649147+00:00"
+  },
+  {
+    "title": "Tesla Trades at 15x Expected Revenue vs. One for Autos, per George Noble. Can Robotaxis Close the Gap? - TIKR.com",
+    "link": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxPOGs4VE8xSkdhVUs0OFlwcllFVVBVT2RhT0xlcnRHeXhRV3hJWnEyWExzdDk3ZkZka1paaFMwNWJFd01ua2Z0dVFJM2dCUmtiNnlKUEt3TG1EelpHRHNZYVpPaTY1R003dTFUYm1XLWo2M0c1NHo3VHgwakdrU2owUG1wTVZwakM0V0RDa2wzQ3BQQkhncXZ6MWo1ZnRpLUJZbU15NmRESlNMSUgxVmY2TnZjbDFrdTdJTkxscGw3S0dkODVZTTFHMjRIUHVuMFhwUHY5S2tnbWJWX21xWnVJdHNhYjB2Y3NFbGthWGtlNzRQM2U2SDdEcQ?oc=5",
+    "source": "TIKR.com",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 09:58:42 GMT",
+    "fetched_at": "2026-12-13T20:47:35.649069+00:00"
+  },
+  {
+    "title": "1 Million Tesla Robotaxis “by End of 2027 Is Absurd,” Says Gary Black. Regulators Are Why - Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPb3RuZUxwLUhpek9veHo4c3Y1bkxKZ2hnYmZJVGZyRWhCOFJiWHFpR1RLMjI4ZVh4NmJvVlRRSmF4RjAzdHVyX2swTFlYWFFfTUNYaVItT2lZRVFWZlhyUUJPVE5pX0s5VXNxZGdiTVlaN3BpelJIb19MZ2dVbHRVN21ZVjloOHpGRTQ1Ri1kWUM5T0cxSU1UUFpn?oc=5",
+    "source": "Yahoo Finance",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 11:17:17 GMT",
+    "fetched_at": "2026-12-13T20:47:35.649021+00:00"
+  },
+  {
+    "title": "Tesla Cybercab robotaxi with doll on a crate spotted in Phoenix — Electrek - UA.NEWS",
+    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORExGdFB1QnBZTlFiaEVhdS1RMzk4YV84RmlWYy1Bb2dVenY5WWs0WFhYZ2M2RzhDRHB1akdRUjdObGYxcV9HaW1YZE9jamNqVEtmTzFOTDVHajMwMWJ4dU55YVp3aTA2ZVBXdnRLa3ltQ2lXa1NURnJTSkI3S29GRXlPUHpWb2JDRU80Q1QyaG1rNWVhckpGVE0wRXRjZHFEYlBRZGptTF94bUY2NTdxSEdkMA?oc=5",
+    "source": "UA.NEWS",
+    "category": "CYBERCAB",
+    "published": "Fri, 11 Dec 2026 19:02:53 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212522+00:00"
+  },
+  {
+    "title": "Tesla Cybercab stalls for two minutes as cat blocks Miami robotaxi debut - news.lavx.hu",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQeG8zeDFFdGotM2drTUJGNTlOYnRIM1hmV3Fzdy1DanpKUDJKeWJScE0yUVVRN0hkZWlpcktCQUdIb3plSVJQNms0dktETEJZQm52ZExLNUV1bm50X3U5cmhUc19HMEFxaXI1eC1GVWRzc1BhcHo5YmstQ0ZaVVFlWl9rY1dLMnpDR0U5d1ExeW45ajZIVHh4NTFHaFRzSW53Znd3?oc=5",
+    "source": "news.lavx.hu",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 16:11:28 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212514+00:00"
+  },
+  {
+    "title": "Tesla Investors Are Jumping To SpaceX Just As Tesla’s Good News Piles Up - CleanTechnica",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOGsxRVZZU1RrSHhCOEcxbFhzX2ZHVTEwWldlOGtDT1lVbEJZN3RINW0waG9lUGF0N05UUEJzamFvYlhQZ21KZlA5ak53QVkwOVo5NFQ0ak1YeS1iZXo1UHo2ZVVfdXZoZml0d2xfLWhaZjZVanRybHFCZHhqX0h4NHgtajE1c2d6MUxSdFVPNFZqWGpsS3lhSGJ5X1F4MG5wbUI5d1hnb0lPVGExMnc?oc=5",
+    "source": "CleanTechnica",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 16:21:33 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212491+00:00"
+  },
+  {
+    "title": "Drive Tesla Download: Top Stories for December 7-13 - Drive Tesla Canada",
+    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1aY2I2ckE4MjE1T2ZHSV9GcFhYMFg2cWJQWGZrUjBvRFdrLXVNZThseUdEeUhaV0wxM3BoeE9ia01kclhoQ3RIYXNLdHBTeVdfLVFHdlpzeHFMczJHRDIyNUt3Qi01SmZ6UmRBTEZjWnZfVWFrbWlR?oc=5",
+    "source": "Drive Tesla Canada",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 16:13:32 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212481+00:00"
+  },
+  {
+    "title": "Tesla Cybercab Miami launch reportedly began Dec. 10 - NeoTeo",
+    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNLUNobnM4NUJHM3ozLURsZW5UcUVfOGs3ZTNwMEhxOHhHakR6Z2o4UDU1Ump3SlZSYlBSNTcwRFlUS3p6Y2JiTzB1aDdPcVBqZDdSQVg5cmhxdW9RdkFYQU1pUmRkeU1wOGxWdGJCd2lmOFFheEJRdXdDTTctc3M4ZmxHRmU4cUc5M0E?oc=5",
+    "source": "NeoTeo",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 17:11:31 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212464+00:00"
+  },
+  {
+    "title": "1 Million Tesla Robotaxis “by End of 2027 Is Absurd,” Says Gary Black. Regulators Are Why - TIKR.com",
+    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOM1ZiR2xoZldlOTZyWlduU0hfWHlOVFpzNVQzcExMVlJud2l5ZXU4OFRZenZ3cjFLeFlEVnlKbXlCRWYyOG9ud1pFYzU2bUZtTGtEM2R3OTQ2LThsT0NOYmN1OGJqOW40Y0hDcUxSdHByclpoRVA3MEVBS0k5MmJXZ0ZPT0pPaWIyLXpQMlFRWWZqZ294cXhvV2xQdnZGcXg1LTJzSVpaZWdWZC1mSEFLSmtR?oc=5",
+    "source": "TIKR.com",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 12:16:57 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212452+00:00"
+  },
+  {
+    "title": "A cat holds up a driverless Tesla Cybercab in Miami; Musk says fixes coming - MLQ.ai",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOVXFVWElwNVpOYS1yTzViSGRNZ3dMbDB4Z3dGQXJSVi0zaUR3dHFOUWpRS2w3cHhUUkRpMmdheXE3LTNRczU1TC1hb09EdGVnWWI4NTg5bUxmTDh5SlhaM3lEaVRBaV9tbWdTSDJ5cS1DQmxVc2NmS253V05udWJtODEwbl8xdG5OR3kxd2VmTUFlbFR2ODBqUXgzYw?oc=5",
+    "source": "MLQ.ai",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 12:04:38 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212435+00:00"
+  },
+  {
+    "title": "Tesla Says Long Robotaxi Wait Times Are Motivating Faster Deployment - Drive Tesla Canada",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNRjFhbEdLMHNna2lsaW5GWVNpb3FlQlB4Z2Vhb1dSRlNVUm92RVdheUJNOEh0WVZBOWQ1ZTFhd21YSE5sZkV1dFZuQTZLbFc5VjZHVFRrNTB3Z1h4YXJYT291eEJwS21uR1M2VFU1cmptTnRmTF9yMFo3blV0X0xqcw?oc=5",
+    "source": "Drive Tesla Canada",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 16:01:00 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212418+00:00"
+  },
+  {
+    "title": "Tesla Robotaxi & Optimus: $25K Bet After SpaceX Deal - shattered.io",
+    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSmtwOURGSWx6UTUzQjRJRGxVMUt4OW1FdHEzS2s2MDVpZnBULVBPTG1Kb3QxcUFrZFE4TWQzQl9EWU1vMTZkMVBkV3V2Mk5yV1B2RDk3eXlYbzBzRGh2N2ZTOWRvTElBTzBmLUJBMXZrSkZYN2FvTmNaLTZBQ0d2ZGhCb0ZzVXZ1UHN5SlhDT0pDY1FTNWFrRE9iRTlZM3E2VlFGYw?oc=5",
+    "source": "shattered.io",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 13:31:08 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212404+00:00"
+  },
+  {
+    "title": "Tesla (TSLA) launches Cybercab robotaxi in Miami with a $5 flat fare and a 300-car fleet - Tesla Oracle",
+    "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxObUxleERHZW9OQUgyRFhGREFNeGhGZS1tR1pwT1k0VFJZUEV5dTRWQ1hrU04zTTlHbUpaZm8yOWI5RTYycUhSRTc3TkZaUXlqbjVRWFQ4azlCWHN4QTA0LTB5NlJIUENOdHpfM1d6ZENrUWctZm53Y09sM2tDUS1uaFpsQ3YyallqUUlGOHRRTjNLQ3RuZkUtWlhCVDJTa3ZIb2VGMHd3c3JrZkNtSWZwZThCckJ3QUdZM2pRNXg3U2dxTFk?oc=5",
+    "source": "Tesla Oracle",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 11:58:35 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212388+00:00"
+  },
+  {
+    "title": "Cybercab Contract Totals $32,299.88 With Tax and Fees - shattered.io",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQblhRNTU2dWM5NjlNMEx3cUNLcUJzbEtENnFMRTdRTmJyNDBUQ2g2TmNVQXJ0d1k0dC1UamRRa1Q5cVhaZUsyWmFFNmJnaWFQYU9zTkhHSjd0YzlNNjFlUFJZZGNrUjBscXd2bUw3VGdFeUtIc1EzdFZTdHJsbUtPeTVOUjYtLTQ2dXNfdU00MnNMdHd4?oc=5",
+    "source": "shattered.io",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 17:31:13 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212378+00:00"
+  },
+  {
+    "title": "Tesla Cybercab Contract Dated Dec. 15 Puts Buyer’s Total at $32,300 With Tax, Fees - Electric Vehicles",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQWGRrWGhTTTh6cV9tNld5cmFkVXZtQUY3b0NzUUNrV2t1bVc2b3c4TTIyT1dyS1VXUEZrVjJZWGtJM2FFc2Z5ZGl4UWFDcGlWSHZzUmJKSzZnRnJ0SjlJLThSTnctNkFlNkZONlNOTlpjOVcycEJuMG1KdmdtYmVfWjJReUJKSXB1WlhuZjJfNVRfUWMxR0RRUFhLcmhUaXRn?oc=5",
+    "source": "Electric Vehicles",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 16:22:00 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212362+00:00"
+  },
+  {
+    "title": "Cybercab and pickup truck collide in downtown Miami; no injuries reported - WSVN",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9FY0hkVmduSjRyWDJwaWVFNVdaWFh2MEpDSXpOSV81UHBGWkZvQjg2akxheEM3SkZySm83YWxUSVBoTHVrYVNQWnZiblNaUEJWWWE2ZmNJSVFKQWVCX1VYbWYxc2RqNkE4dmwtcU1Lc25CX3BF?oc=5",
+    "source": "WSVN",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 13:51:22 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212343+00:00"
+  },
+  {
+    "title": "Tesla Cybercab rider ‘held hostage by a cat’ during $5-per-ride Miami launch — Elon Musk promises ‘improvements are coming’ after two-minute standoff - Tom's Hardware",
+    "link": "https://news.google.com/rss/articles/CBMiowJBVV95cUxQSDhFRmtSb1hzZVN2VXdtS2otTTROa1kwWVNGbGNTbTQ3eEdxZDg5enhic3NJZmRCVk8zRGU2X2txcmlOSUhXLTUzY3Ftc19DOVpZcE01NUpxM3ZpdDBPNjEtak51RFNyZGlWeFRrMFRGV2FBMS1MVU0tT1R0ZW5YWFRoU2k2SG5ETFVCZWFpS1k3VUJLakNEWW5OQ2JBbXFpWTBXZGt5Sl9mOUVTR19nM3lvM0lfTVExT0FXYU9TUTd5TDE4OWxJNjlnYXd2eWd2ZUF1QlRQeWMwajFwWHM4QXZkdzkwU0pac0FkcEo4aTZNcGNLYXVxRVU4NEVoNFR5aHlPRTBlZ1FLckZoUEh4dnB2X1A5a0h1eWNDeEYwek9FaEk?oc=5",
+    "source": "Tom's Hardware",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 15:53:09 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212325+00:00"
+  },
+  {
+    "title": "Cybercab and pickup truck collide in Miami, police say - NBC 6 South Florida",
+    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOODBfbG9DZ1J3WGdVNGxZMHZqRmRqMDRzeXRqbllBakxaQ3lKbS0zalllNUNRdXJYNEhEQ09BaXY2bWZ2ZFpFZWEzdVVrYkVOUE1waFpza0l6QmZtNkRIMzVnY3BiejBlZVRMM1dxbXNSaXZ0TWR5VTJMZE02LThhX0JaV3ZmTF9vQWwxRE5vUUFFVHZXNVd1QllUTUNEOGRD0gGoAUFVX3lxTE5ZN0RCOE9OZ3E5M2RzVmxDdHhIbmMtNy1oUXRQYU0wTDJQQ0syYnI3dmUxV0I5ME5WU0d5TUZOMXExREtVXzBtc0xIT09TTGtmNWI3ZHIxOWU5STF4MWZkMndNWWdOdWdXQnh5UjlwVUVUaW4tbGZIeFFqOVVVcUFsWkJ5alFyVmF0Vm40X2htdWd2dllFZnFqbGkwV05jOFp4Tm5aWXhkaA?oc=5",
+    "source": "NBC 6 South Florida",
+    "category": "CYBERCAB",
+    "published": "Sun, 13 Dec 2026 19:22:50 GMT",
+    "fetched_at": "2026-12-13T20:47:35.212276+00:00"
+  },
+  {
     "title": "Self-Driving Test Cars Should Be Treated Like Inexperienced Teen Drivers, Experts Say - Consumer Reports",
     "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxORGFONm5VUlV1Uy1PU1VibjFyT3FFcjZ1T0hJS1c2UU81TU42UWtmQ1BqdllMREstNDBlQWc5MnNJUTdPQWpPZ2NUQnNRQlB5VEpYa05vUmh6OUxqUV9Va3F6TVdUdy13RXpHM1NSQU51Z3BwSngybHI5cUxfcWM0OV9MMWRRZU1lRGwwbFBNSDhFd3dCcVFqcFRRdDVxZmpmRnp3WThPdk9LRjBEa1JJS1BQRF9xQTFHX3BWT3F0cUw3N0luVndpOVhkLU9MRzRKRXc?oc=5",
     "source": "Consumer Reports",
@@ -30,213 +238,5 @@
     "category": "CYBERCAB",
     "published": "Sun, 13 Dec 2026 03:32:56 GMT",
     "fetched_at": "2026-12-13T03:46:53.274186+00:00"
-  },
-  {
-    "title": "Waymo pausing service in San Francisco Bay Area ahead of stormy Thanksgiving weather forecast - ABC News - Breaking News, Latest News and Videos",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOWVo1QVBGRUlBckhoNUtzUmg2S2tPdlV1TEZTSW94bE9XQlduS3JZdTlNTFFacnNpbjVmX3JUcmczZ2RsVzhhMkhxUk56VFpFNFdYZkJEbW5hOVFOTXZkX05kSHZienJZR0k5WkJFQUM3bXRMWFRReC1GUXkxM3E3Yy1GdEZzNkJyUm4tcVBUY3Y4VFUxYWRj?oc=5",
-    "source": "ABC News - Breaking News, Latest News and Videos",
-    "category": "CYBERCAB",
-    "published": "Mon, 23 Nov 2026 08:00:00 GMT",
-    "fetched_at": "2026-12-13T03:46:52.480814+00:00"
-  },
-  {
-    "title": "Watch Out, Waymo: The Rivian D2 Is Coming as a Self-Driving Uber - Yahoo Autos",
-    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQMUVxYjRXVHAza25LSWpuclowMU8xTjdaRGRScWhpVjdTSXdRQkV3dVdLcUxLY2plUURnR216ZEVHZWpZM3owaHpWQ3M0aEFkdTh5TnBiTUE1ODdRYzBZNzVDRlMyZGpkVW83TmFVSzVRNmpvZ0ttSm96NWttc1ZQeWUyQWRJQWNfU1JTWGdGZzNzVVRkM3hpRGVWOA?oc=5",
-    "source": "Yahoo Autos",
-    "category": "CYBERCAB",
-    "published": "Wed, 09 Dec 2026 20:46:52 GMT",
-    "fetched_at": "2026-12-13T03:46:52.480807+00:00"
-  },
-  {
-    "title": "Waymo's Robotaxi Rollout Is Losing Momentum -- WSJ - 富途牛牛",
-    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPcnp4VWh3bEJ6TnNIQzYzWTRtZmdVUkJuRVp5T08wVVZ4RzhpcldpOHRpOG5SblUwQno4UHVDaGRTT21QQ2FyQnl3M1cyWkEwc3MtTUhyNkVVVGhlenRmVm5GRU1wVTFKbGZVQkZ5a0RCUlBKSTFpMlhJdDFMcjR2LUJPY1RjY2lHVWM5cWszeDJTTWRm?oc=5",
-    "source": "富途牛牛",
-    "category": "CYBERCAB",
-    "published": "Mon, 07 Dec 2026 09:59:35 GMT",
-    "fetched_at": "2026-12-13T03:46:52.480779+00:00"
-  },
-  {
-    "title": "Waymo's robotaxi empire faces a growing problem as cars spend more time driving around with nobody inside - Daily Mail",
-    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQY0c4TWplbjVUMGFNVjNSU2tKdVV0MWZfNF9IbEw2UEZ5M0U2cGJMdk4xMFJKdndIOVE4LXI4Y1RsR05WeHZSbHhaWHpMdW44ellIVlBtSHpVNTJxSGZiRDItVDRiZ1hJanR0U3hnaVNMdC05WTVDWk1pdDVxWjdjN1BNNjlvVlFORzZhSEpDbnA1RUE?oc=5",
-    "source": "Daily Mail",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 14:58:27 GMT",
-    "fetched_at": "2026-12-13T03:46:52.480700+00:00"
-  },
-  {
-    "title": "Tesla Robotaxi Tells Korean Rider to \"Rest Well\" in Korean, Video Hits 2.6M Views - Seoul Economic Daily",
-    "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxQaFJTZHRoaWtnU19hallNNmVQQzVyN2lxOUtqeHoxbHlyZ05weGRnX0pjUHl5RFQ1X2pjS0dyZ3NuUVV6RkhseXlIVEx1X3Y2bkhDVk9adGVFSlY0Zy1BVGZSWVUybVVRSFBfLTFieEN6OWY2Qzl1bzNrdnlKNF9Dc3lRMFlsdU12YThUTlJoVjhzT0prVzNWVHF3?oc=5",
-    "source": "Seoul Economic Daily",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 11:00:18 GMT",
-    "fetched_at": "2026-12-13T03:46:51.815160+00:00"
-  },
-  {
-    "title": "Tesla Starts $5 Cybercab Rides in Miami With No Steering Wheel or Pedals as a Federal Audit Stays Open — Now Miami-Dade Wants a Say - The Auto Wire",
-    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPb0M3WmlfZHRSOXExT2lRVzFlWmg4Y1VNOHV6VUh0Q2U2MGJqN2hsQ1lwZDZIYXo1RmVKUmpZUHNyM0tsa0JoRThyTExJZEpRZko0TmM4V2VPS2FTS0RCNFRhTFU1SWhsNmR3elJYclZzMzc5VXptakZYcTZKUmtfQlVLT0JJc1NPYWtEUEJGMFcyWE5hSl96VGYwaVdCSEU?oc=5",
-    "source": "The Auto Wire",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 11:45:36 GMT",
-    "fetched_at": "2026-12-13T03:46:51.815127+00:00"
-  },
-  {
-    "title": "TSLA Stock On Track For Worst Week In 4 Months: Wells Fargo Says Tesla Will Make $9 Per Robotaxi Trip In Future - Yahoo Finance",
-    "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxOYk9RSmtRR0tzRVN0V2tjNDAwOUVSbE50R01aeHpyS1FNSlJ5LXNLcmtuR2ktVnFlYzRabUYtM3BOTUpnbm15ZFg2VkhyVnFYS045MU1kdTA1TGd2X2tOcExZZ2ZDdDZEakI2QW9ERkR3blZpV3VVdFhQT1NuR2Q2SEVWdGlNcFd6M09tQVVYZ0xrMTQ1bzln?oc=5",
-    "source": "Yahoo Finance",
-    "category": "CYBERCAB",
-    "published": "Fri, 11 Dec 2026 17:38:49 GMT",
-    "fetched_at": "2026-12-13T03:46:51.815094+00:00"
-  },
-  {
-    "title": "Tesla Is Selling a $29,990 Robotaxi With a $299 Monthly Fee. Here's the Math That Matters for Shareholders. - Yahoo Finance",
-    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQc2tZNTFSYWgxX1pLZFNBMklMR3l6TnRreTNYdGR4Y2hNLU1QMjlxOWJUSm0zXzRrajVQRkdRYjhheVdnWnM0Zms5a29XUS1mZTYwNFNidUp5NkV0dk1UTnY5Tk9KZWJNSWVzdzkwY3h4NE15dW1DOFVqX0VORTR2ZVd0cmdJX3lFQWFDdE56UjZUYTkw?oc=5",
-    "source": "Yahoo Finance",
-    "category": "CYBERCAB",
-    "published": "Tue, 08 Dec 2026 21:50:01 GMT",
-    "fetched_at": "2026-12-13T03:46:51.815061+00:00"
-  },
-  {
-    "title": "Nobody Can Agree On What A Robotaxi Should Look Like - InsideEVs",
-    "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBWNzI0bDJYOHo0d2w2OW5TZXFXTDJTcHZnQm9UazN0QUZDTlk1aEVfN21sN2lDWU55ajdlelZPSk1oc2JULWtWUk1JQ0FFcDR4bVBTN1Q1al9mWEFndmFjTG5uRnFMUDFCdkJzNzhHVlE4b3ZZWFE?oc=5",
-    "source": "InsideEVs",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 15:32:40 GMT",
-    "fetched_at": "2026-12-13T03:46:51.815043+00:00"
-  },
-  {
-    "title": "ALL TESLA Investors Need to Understand the Widescale Robotaxi Rollout - NextBigFuture.com",
-    "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOTFpjTUVBdzZ6M1pZQlVMZndUOFlHeWc1czZraWdENmZWclAyQ2tHUWFKQU1rRnRlenZHcTN5Y0tWWk9RZjNSSy1ZQm9vNl95N2g5WjR6ZVpiWTZOVHJFaGxQdEJjdUluaGQ3cUZaYVhJUVpaOUtVV01teWJHVGE3OWJkdTBpM2M1WHY2QUhTMWFEWXBvWEdRZER1VFg4cnV5T3prcWl1VkxKY3ljVjZzQUJR?oc=5",
-    "source": "NextBigFuture.com",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 20:08:04 GMT",
-    "fetched_at": "2026-12-13T03:46:51.815014+00:00"
-  },
-  {
-    "title": "Elon Musk Admits Tesla Is Rushing Cybercab Sales Just to Make Marques Brownlee Shave His Head - Gadget Review",
-    "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOeWp4bS0xYzhiN1JPS0hhWXJsTzZfY0NNbl9taEh5VjJZbWpCald2cGxLQVBSREwwOWNsTEpxM2VtSDdJNTVxaFpkZ2ZBSDBRTzc2VVVCcmR5TUIwN2JLYjNVYV83VWl1c0txMWRlZ3ZBYzJnVHhWaXB4cEwwYzRzOEtQYU1VR05lVHBCNm52U2w2dHdzNE9WemhCamJZamM0Y2dHdlJHcnV6STBDUU90WU9HZlFSYWpldXU2bjFYSQ?oc=5",
-    "source": "Gadget Review",
-    "category": "CYBERCAB",
-    "published": "Fri, 11 Dec 2026 16:17:24 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216603+00:00"
-  },
-  {
-    "title": "I Just Rode In A Cybercab. It’s Game Over. Uber Is Done! - YouTube - Howl.Link",
-    "link": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE1HZC1mSnZ4eE1CNzhxLXJpcGxYMHpsV1VfTXZYaTVXSTNXY2NzRFF4SzB4bFhwcjFVc0lV?oc=5",
-    "source": "Howl.Link",
-    "category": "CYBERCAB",
-    "published": "Fri, 11 Dec 2026 04:50:51 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216590+00:00"
-  },
-  {
-    "title": "Naelys Frómeta’s reported Tesla Cybercab ride in Miami - NeoTeo",
-    "link": "https://news.google.com/rss/articles/CBMihgFBVV95cUxObU1wV3BaU2laa2F3QkpfcVo3M3E2WlBUUDRuMndHdXB4V3dwa2FLWm5qMXR0WjloVFlzQzUxRWtHMWRJWk11bUJ3Y1R0dm5rU2c2VVF0bjlzY0hBcUJHVU8xWWpQQ2Y3VU43MDBqd2dYeV9LU2tBOWtmeGdGTHZZQ1dnQVBTZw?oc=5",
-    "source": "NeoTeo",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 21:26:34 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216582+00:00"
-  },
-  {
-    "title": "Rivian’s Answer to the Tesla Cybercab Is Built Exclusively for Uber - Autoblog",
-    "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxOdGpIWEpHc01HNDdLTkJtbUwzblA0RG5JbXBzalJ6VHdSNnJ5NmZMa2d0d2l5Qkx2UndCNExhVWN4N2llV3A3aUhPOURPUzhPX3hKS1h5Ry1YVzVLTklVQmNpQ204TU44UXk3SnpWT0FPOVhQa0NGR3RmallObXhsSklRenltdHJpWWJtVkFQQ2lMNjNlLUR2LUdYamI?oc=5",
-    "source": "Autoblog",
-    "category": "CYBERCAB",
-    "published": "Thu, 10 Dec 2026 15:00:00 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216575+00:00"
-  },
-  {
-    "title": "Tesla's $29,990 Cybercab appears in buyers' apps ahead of delivery - MLQ.ai",
-    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxOM1BRNmlaMmVjcHU1NkpMT2xUcGdLWXpXVnRKYUZtdEw5OUNBYUZ0QnVFNm5hdUZqcUc0Y3ZvdG45bVBteEhiYml3UW1KcXZRMzl0QUpCaXdHUXNRa05xTGJ1Vl85bzN5QTdYVVJuZ19rNmhoVTFZZWtvNXhuSkVLQndvLUtBY1M3UElj?oc=5",
-    "source": "MLQ.ai",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 16:22:38 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216553+00:00"
-  },
-  {
-    "title": "Elon Musk Admits Tesla Is Selling a Few $29,990 Cybercabs Partly to Make MKBHD Shave His Head - MotorBiscuit",
-    "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxOOUZQQW5vYmVVV0N1RlB2YzlLQnhhQnBha1FEeXEzRzI5NHRzUklYZTV3TU00THhZUVppS3BsVWtlRnZ0bEpVV0ltSk1qcW1BS0hFak0zaG91MjJwNXRJOUpKNUc5QVBBRzVGNkZFN3VEWklVTWtWNTNXanhuRzduS3BEZ3I0NklPYjBOUGJiWnF1dTBIeVJVX2NhdnRoNm1IZlZwR2JiOEdkcWR3T25sTlIzRHMwMVQyRHo5a0JB?oc=5",
-    "source": "MotorBiscuit",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 07:32:53 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216542+00:00"
-  },
-  {
-    "title": "Tesla Has “Relatively Flat Revenues, Declining Free Cash Flow,” per a Top VC. Optimus and Cybercab Have to Fix That - TIKR.com",
-    "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxNdmpQLUlJSm00UWpMQUEyT1l5TnNzcEJ0MU4xVzJXbThQcjJWWVk3T0ZSV0o4TG1kSlFYZmtkRUlSWXRnSDZ0M2x3R1VIOW9WTUhhczZzYk96Mzg1aUFEc2pBbEZjV0FZTnR2M3NNN1RrTGl0a3BiRkZNUU5halBVRGxodVRqUnR5end0Vk5idWpWWUZMLWlBRHlkTlhFd3hvUzhSbkxUdktoMGpISVRnR0RsUGRzWnJaRlVYZVprUnlaSEdYcGtqOXBKUkVnSWhDMV9admZQWGNfY2ZSeWNET0Npb29wVVd1Wm1icnRlb251c2Y3bGxuODllaDh0dy1CZXNtc19vbTg?oc=5",
-    "source": "TIKR.com",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 11:02:24 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216512+00:00"
-  },
-  {
-    "title": "Tesla’s Miami Cybercab fleet set to reach 300, with thousands more planned - Drive Tesla Canada",
-    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPckhUS09ZbGhvaW10Q19zRU1ZOXFZRFdDMjBNZTV4OTNCUVVOQjhHOUtWLWVKeF9tRldVZy1wM3I0UjQzUzBhVFFLWjNHWTJ0dTAtcXJBNzVkM0haRmtoaEd1VXhHZGJUWEFwZHV4Qk5GU1kxM2l2Ti1lb1gydGJIbkduNVpGckM3aFpGbHVKUE80VlVhdVdONWViY0h6MjJzTUw5ellhMkFRdw?oc=5",
-    "source": "Drive Tesla Canada",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 15:47:39 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216496+00:00"
-  },
-  {
-    "title": "Wells Fargo Tesla Price Target: $345, Equal Weight - shattered.io",
-    "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOWEJyZVRQQ1kwTG1wYVpvRUJvNHk0MkJWRXRLZ0pLakRtQ2ZUN3lpNVFKSVNGUFliY2FneGJSVFg0ODJwa2RISTRGWWhfd1dDX3BqWERvRUExeXI1Z1BEeGxlZHk4Z3JKaDZ1WktxTU5nWVBxWkxTS1Q3VkZIUEtFU0VveldBNlVJUWdKZjJQSEQzd2ZtMTNGRTlsNDI0Z2F2LXQ0eA?oc=5",
-    "source": "shattered.io",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 09:20:50 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216488+00:00"
-  },
-  {
-    "title": "Cybercab is 10 times more profitable than the Cybertruck, Elon Musk at the 2026 Tesla Shareholder Meeting - Tesla Oracle",
-    "link": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxOZXl1OFMxbTVRcTB0dk5aVldCZ0tiSHYwdUZnSGhxTUwybUlKdVZiN0VuSGFXQ0pfTGxNRGpxUDJ6VG9DekZEbGNzQkYyU2lIUGx2QWlLLWRLSHhkYTE1cFBmMU1zbGxFNmptVEVuenQyZW1zSW8wZlozZEpmYVEtRFU3X3BHaTNFcldOQUUtTHpNS2RHN2Y0cHE3R2RoU2ppam12M09QX21Tal82bzA5YUVpRXRXaWdaa0R2V05FRXpVUS0yWnlNbUYzc3ZoMWhsdldabGxJX1ZqOWg2?oc=5",
-    "source": "Tesla Oracle",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 09:58:25 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216477+00:00"
-  },
-  {
-    "title": "Cybercab’s $299 Monthly Fee Gates a $29,990 Purchase - shattered.io",
-    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPeXVtcWM2N0pzN2Z6Y0ttdjJPZFFvdGR0cU1qNkk4bnRJdVlYeUtnZVM1LVlkQjRaQVpJZmY5UXRIMkNhSkE5dmNFaXdXRmdVMjRlc1NVOW4wLVFXTi1DTTVrc3MzRk5yYlBldzdKRUlYeUtUcDZUcUt0akkwQTA4bEtQNXlzQzVrSmNWT2daOGw?oc=5",
-    "source": "shattered.io",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 16:35:50 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216463+00:00"
-  },
-  {
-    "title": "Tesla’s Cybercab moves closer to customer deliveries after app update - Interesting Engineering",
-    "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxPaV93by1wTlBfSm1tZWkxQ2s3SHEybnRNSWhGSEdkRHYzV09aRDlCS2xMdEtBTHlZSnF6MGpfWkw4bWdIdHd2ZHFmbzBpZlRBNDdURnZsVXRDNHZZbHRXTEdiUUJyVjFCV1ZISG9UU0trMnE5TzNqNFpISXJJUGpYTUF5QXdoYWZVbkxCWE1B?oc=5",
-    "source": "Interesting Engineering",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 15:20:00 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216451+00:00"
-  },
-  {
-    "title": "Tesla Cybercab Debuts: 2 Seats, 0 Press, No Stream - shattered.io",
-    "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTGMwaG5RREVhc2hLMXZEbW9sVkF1bGhfbTVJdmNDek5RMlI2bGx5YWtxeTBkOE9jYnJQMW54TGlnVDBENEIxOUY4NEJ6Mm5KSHdfeWVoMVlrS2NYTHozTXF3dW5NaUE2RTVyMjM4d3N5OGQxeWI4R3BPYUFOanBpbm1Eb3VzZGxJbzdWRF9ORFVpbUNIRXFiUWZzMHF1UQ?oc=5",
-    "source": "shattered.io",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 13:45:50 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216440+00:00"
-  },
-  {
-    "title": "Tesla's driverless Cybercab hits Miami streets - ArenaEV",
-    "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxObzJuQnVGRXlZQV9KcDQ0NndHS25oUmRDNnM4Qy1zYkhucFhnbmdZLXFua3BiLUE4Y0xTUFFIMDllNHg2WlBoZXJLNFZXWmlNOHFCTDAtMGcyQ045OTVWb2JMMGhJMWpRemtWcDdPUkFTTHJTYTlHV2ZIeUl2VzYzbXNYOUpJcHBnaHQ4?oc=5",
-    "source": "ArenaEV",
-    "category": "CYBERCAB",
-    "published": "Sun, 13 Dec 2026 02:03:01 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216428+00:00"
-  },
-  {
-    "title": "Tesla Has “Relatively Flat Revenues, Declining Free Cash Flow,” per a Top VC. Optimus and Cybercab Have to Fix That - TIKR.com",
-    "link": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxNdEdBZEIzRFJGWFlOOF85dGlGaS1NcnI0U2k3UWdQN0F6d2N0NG1tVmowdDN1a3JGVFZzU3c4RGxGME9TRi1YWEhPWnlsU3hITk5wNmx1OUQ1Rl8wYzlSdkxrUHNTMll0cVZIVVhDRzJ5NXVDS01WalhmUW1nTWlOSlJvSDRCZ0VjX3F4UkU2am1pU3pGSjRSbkN1R1ZqLWtORTJDOW9JQUFnd1pjOFBfejdDUGFwclBZUXFmYW5LcE5JZ3VuUENxMXdLRlhoaF81bHVycjV0bVFYbW9VQi04V1ROMA?oc=5",
-    "source": "TIKR.com",
-    "category": "CYBERCAB",
-    "published": "Sat, 12 Dec 2026 11:37:30 GMT",
-    "fetched_at": "2026-12-13T03:46:51.216376+00:00"
-  },
-  {
-    "title": "Waymo Filings Give New Details on Its Driverless Taxis - IEEE Spectrum",
-    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxPNDdWM3owcm12SDFNUDU2NDBSZEl4TVhDT0JrZ3JWUzhjd2pWcWd6SzhLTGZ2RzdqamMyRktLVThmdEozZFNzNkJ6dXVOU3BTZTdHSlNuZ0hCSjRCai1hMGNIS1lSLUpiVWpTSEwwc0p0YW94VVA4bUZpbXFaTmdVelFRajJpTTQ?oc=5",
-    "source": "IEEE Spectrum",
-    "category": "REGULATION",
-    "published": "Mon, 14 May 2018 07:00:00 GMT",
-    "fetched_at": "2026-12-12T09:05:41.223084+00:00"
   }
 ]
