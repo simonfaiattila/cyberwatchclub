@@ -2,7 +2,7 @@
   {
     "state": "Texas",
     "framework": "Permit-based (formalized 2025)",
-    "detail": "SB 2807 took effect Sep 1, 2025; rules finalized Feb 2026, enforcement began May 28, 2026. Tesla holds a statewide TDLR transportation-network-company permit (valid to Aug 6, 2026), covering supervised and unsupervised operation.",
+    "detail": "SB 2807 took effect Sep 1, 2025; rules finalized Feb 2026, enforcement began May 28, 2026. Tesla holds a statewide TDLR transportation-network-company permit and now runs unsupervised in Austin, Dallas, Fort Worth, Houston and San Antonio. The TxDMV driverless register listed 2,862 Tesla vehicles on Dec 23, 2026 (registered, not necessarily active).",
     "status": "live",
     "sources": [
       {
@@ -18,7 +18,7 @@
   {
     "state": "California",
     "framework": "Two-agency permit system (strictest)",
-    "detail": "Requires DMV permits for testing/deployment (with and without a safety driver) plus a separate CPUC permit to actually charge for rides. Tesla holds a testing permit and a CPUC charter-party carrier permit, but not yet a full driverless deployment permit as of mid-2026.",
+    "detail": "Requires DMV permits for testing/deployment plus a separate CPUC permit to charge for rides. Tesla's Bay Area service still uses human drivers. Tesla applied for a driverless TESTING permit (DMV confirmed Dec 16, 2026); DMV rules require 50,000 test miles first. CPUC Decision 26-12-001 (Dec 3) requires public disclosure of operating domains, and Tesla is in none of CPUC's four AV passenger programs. Waymo, by contrast, got CPUC approval in Aug 2026 for 18 counties.",
     "status": "planned",
     "sources": [
       {
@@ -30,8 +30,8 @@
   {
     "state": "Arizona",
     "framework": "Light-touch, no AV-specific permit regime found",
-    "detail": "Uses a lighter self-certification process for testing (granted Sep 2025) plus a statewide Transportation Network Company permit for paid rides (granted Nov 2025, approved in 4 days) \u2014 unlike California's city-by-city geofenced permits, Arizona's TNC authorization covers the entire state at once.",
-    "status": "live",
+    "detail": "Lighter self-certification for testing (Sep 2025) plus a statewide TNC permit for paid rides (granted Nov 2025, approved in 4 days). Tesla lists Phoenix as 'coming soon' but has not given a launch date as of Dec 2026.",
+    "status": "planned",
     "sources": [
       {
         "label": "Statewide TNC permit approved in 4 days",
@@ -42,8 +42,8 @@
   {
     "state": "Florida",
     "framework": "No state permit identified",
-    "detail": "Reporting describes Florida as not requiring a specific AV permit, though this is lower-confidence (sourced to community/forum discussion rather than a regulatory filing) and worth treating as provisional.",
-    "status": "unclear",
+    "detail": "No specific AV permit identified (lower-confidence, community-sourced). Tesla operates unsupervised in Miami, Orlando and Tampa, and began public Cybercab rides in Miami on Dec 10, 2026 — its first Cybercab city outside Texas.",
+    "status": "live",
     "sources": [
       {
         "label": "Community discussion of FL/IL permit-free status",
@@ -53,13 +53,13 @@
   },
   {
     "state": "Nevada",
-    "framework": "Two very different outcomes \u2014 Tesla capped hard, Zoox cleared federally",
-    "detail": "Tesla filed Jun 5, 2026 for an AVNC permit to run up to 5,000 vehicles across Clark County. The state granted it Jul 27 \u2014 but capped the fleet at just 10 vehicles, confined to the Strip, banned airport pickups, and set a 45 mph limit. Separately, on Jul 30, Zoox became the first company ever to win a federal NHTSA exemption for a robotaxi with no steering wheel or pedals \u2014 cleared to charge fares on up to 2,500 vehicles/year, starting in Las Vegas.",
-    "status": "live",
+    "framework": "Tesla cleared for up to 5,000 vehicles; Zoox cleared federally",
+    "detail": "Tesla got an interim permit on Jul 27 (10 vehicles, Strip only, 45 mph, no airport). On Aug 20, 2026 the Nevada Transportation Authority unanimously issued full commercial permits for Clark County: Tesla up to 5,000 vehicles, Uber up to 1,000, Waymo up to 1,000 (Zoox already holds a separate 100-vehicle permit); the full approval supersedes the 10-vehicle cap. Tesla lists Las Vegas as 'coming soon' — no public launch confirmed as of Dec 2026. Separately, Zoox won the first federal NHTSA exemption for a no-controls robotaxi (Jul 30) and charges fares in Las Vegas.",
+    "status": "planned",
     "sources": [
       {
-        "label": "Tesla's 5,000-vehicle filing, capped at 10",
-        "link": "https://electrek.co/2026/08/17/tesla-nevada-robotaxi-permit-10-vehicles-las-vegas/"
+        "label": "NTA approves Tesla (5,000), Uber, Waymo",
+        "link": "https://electrive.com/2026/08/22/tesla-uber-and-waymo-permitted-to-operate-thousands-of-robotaxis-in-nevada"
       },
       {
         "label": "Zoox wins first federal no-controls exemption",

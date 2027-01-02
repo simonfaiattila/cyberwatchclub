@@ -2,29 +2,29 @@
   "operatorCounts": [
     {
       "operator": "Waymo",
-      "count": 697,
+      "count": 1113,
       "color": "#5aa9e6"
     },
     {
-      "operator": "Avride",
-      "count": 41,
-      "color": "#c084fc"
-    },
-    {
       "operator": "Zoox",
-      "count": 32,
+      "count": 76,
       "color": "#4de8a8"
     },
     {
+      "operator": "Avride",
+      "count": 74,
+      "color": "#c084fc"
+    },
+    {
       "operator": "Tesla",
-      "count": 18,
+      "count": 56,
       "color": "#ffd23f"
     }
   ],
   "crashRatePerMile": {
     "tesla": "1 crash per 62,500 mi",
     "waymo": "1 crash per 98,600 mi",
-    "note": "Tesla: ~250,000 mi / 4 crashes since Jun 2025 launch. Waymo: ~125M driverless mi / 1,267 crashes. Small early sample for Tesla \u2014 treat the gap as directional, not definitive."
+    "note": "Early-pilot-period figure, NOT updated: Tesla ~250,000 mi / 4 crashes since the Jun 2025 launch; Waymo ~125M driverless mi / 1,267 crashes. Both fleets have grown enormously since (Waymo: 420M+ lifetime driverless miles per Waymo; Tesla's own counter: ~19M estimated autonomous miles), but no like-for-like per-mile comparison has been published, so none is shown here."
   },
   "teslaSeverityBreakdown": [
     {
@@ -44,14 +44,9 @@
       "count": 1
     }
   ],
-  "transparencyNote": "Waymo, Zoox, and Avride published detailed, multi-paragraph accounts of every incident from the start. Tesla argued disclosure would let competitors assess its progress, and kept narratives confidential \u2014 until May 2026, when it re-filed every report with the redactions removed.",
-  "auditQueryNote": "On September 3, 2026 \u2014 the same day as the Cybercab's public Austin launch \u2014 NHTSA opened Audit Query AQ26002 into whether the Cybercab's self-certification under Federal Motor Vehicle Safety Standards (FMVSS) was properly supported. An audit query is a request for records, not a finding of a defect or a recall; Tesla has not disclosed the outcome as of this writing.",
+  "transparencyNote": "Waymo, Zoox, and Avride published detailed, multi-paragraph accounts of every incident from the start. Tesla argued disclosure would let competitors assess its progress, and kept narratives confidential — until May 2026, when it re-filed every report with the redactions removed. Report counts are not a safety metric: they scale with miles driven and fleet size, and the latest month in NHTSA's data is always incomplete. Waymo's own figures through Sep 2026 (11 of 15 cities): 84% fewer injury crashes and 95% fewer serious-injury-or-worse crashes than human drivers — Waymo's claim, not independently verified.",
+  "auditQueryNote": "On September 3, 2026 — the same day as the Cybercab's public Austin launch — NHTSA opened Audit Query AQ26002 into whether the Cybercab's self-certification under Federal Motor Vehicle Safety Standards (FMVSS) was properly supported. An audit query is a request for records, not a finding of a defect or a recall; Tesla has not disclosed the outcome as of this writing. Separately, NHTSA opened AQ26003 into Avride's incident reporting, and another probe covers late crash reporting.",
   "sources": [
-    {
-      "label": "Aggregate incident counts (825 total, by operator)",
-      "domain": "notateslaapp.com",
-      "link": "https://www.notateslaapp.com/news/3999/nhtsa-releases-crash-data-on-robotaxi-and-teslas-competitors"
-    },
     {
       "label": "Per-mile crash rate comparison",
       "domain": "automotiveworld.com",
@@ -71,7 +66,25 @@
       "label": "NHTSA opens Audit Query AQ26002 into Cybercab FMVSS compliance",
       "domain": "Wikipedia / CNBC, Sep 2026",
       "link": "https://en.wikipedia.org/wiki/Tesla_Robotaxi"
+    },
+    {
+      "label": "2026 crash-report counts by operator (NHTSA CSV, downloaded Dec 18)",
+      "domain": "fourweekmba.com, Dec 2026",
+      "link": "https://fourweekmba.com/"
+    },
+    {
+      "label": "Tesla Robotaxi/Cybercab crash details from the ADS dataset",
+      "domain": "autoguide.com, Nov 26, 2026",
+      "link": "https://www.autoguide.com/"
+    },
+    {
+      "label": "Waymo year in review: miles, rides, safety claims",
+      "domain": "waymo.com, Dec 22, 2026",
+      "link": "https://waymo.com/blog/"
     }
   ],
-  "lastVerified": "October 1, 2026"
+  "lastVerified": "December 29, 2026",
+  "chartLabel": "NHTSA crash reports dated 2026 (as of Dec 18 download)",
+  "teslaSeverityLabel": "Tesla's first 19 reported incidents, by outcome",
+  "teslaSeverityNote": "This breakdown covers the early pilot period, when a human safety monitor was onboard. Newer Tesla reports (43 Robotaxi reports in NHTSA's dataset by late Nov, per AutoGuide, incl. 8 Cybercab crashes) have not been broken down here yet; the median pre-crash speed in the Robotaxi reports was 1 mph, none on highways."
 }

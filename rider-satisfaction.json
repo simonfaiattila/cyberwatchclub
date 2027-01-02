@@ -1,12 +1,12 @@
 {
-  "lastVerified": "September 22, 2026",
+  "lastVerified": "December 29, 2026",
   "items": [
     {
       "operator": "Waymo",
       "color": "#5aa9e6",
       "rating": 5.0,
-      "reviewCount": "187,827",
-      "asOf": "Mar 2026",
+      "reviewCount": "~299,651",
+      "asOf": "Dec 2026",
       "link": "https://apps.apple.com/us/app/waymo/id1343524838"
     },
     {

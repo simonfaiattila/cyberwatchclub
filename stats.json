@@ -1,40 +1,40 @@
 {
-  "lastVerified": "October 1, 2026",
+  "lastVerified": "December 29, 2026",
   "stats": [
     {
       "id": "stat-cities",
-      "value": "6",
-      "label": "unsupervised US cities for Tesla \u2014 Austin, Dallas, Houston, Miami, Orlando, Tampa (+ SF Bay Area, supervised)"
+      "value": "8",
+      "label": "unsupervised US cities for Tesla (Dec 2026) — Austin, Dallas, Fort Worth, Houston, San Antonio, Miami, Orlando, Tampa (+ SF Bay Area, with human drivers)"
     },
     {
       "id": "stat-fleet",
-      "value": "546",
-      "label": "TX robotaxi vehicle registrations (Sep 26, 2026): 420 Model Y Robotaxi + 126 Cybercab \u2014 up from 270 two weeks earlier; active/driverless count still unconfirmed"
+      "value": "2,862",
+      "label": "vehicles on the Texas driverless register (Dec 23, 2026): 2,128 Cybercab + 734 Model Y — authorized/registered, not a count of cars actually running; up from 546 on Sep 26"
     },
     {
       "id": "stat-monetization",
       "value": "$472B",
-      "label": "UBS projection for the \"in-car monetization\" market by 2030 \u2014 speculative, not a Tesla plan"
+      "label": "UBS projection for the \"in-car monetization\" market by 2030 — speculative, not a Tesla plan"
     },
     {
       "id": "stat-waymo",
-      "value": "14",
-      "label": "active Waymo cities (Sep 10, 2026) \u2014 added Denver, San Diego, Tampa; still operating at a much larger scale"
+      "value": "15",
+      "label": "commercial Waymo cities (Dec 22, 2026) with 7,000+ vehicles — up from 5 a year earlier"
     },
     {
       "id": "stat-rides",
-      "value": "~500K",
-      "label": "Waymo paid rides / week \u2014 for comparison"
+      "value": "~925K",
+      "label": "Waymo paid rides in the last week (Waymo year-in-review, Dec 22, 2026) — for comparison"
     },
     {
       "id": "stat-zoox",
       "value": "2,500/yr",
-      "label": "Zoox's new federal cap on paid vehicles \u2014 first-ever NHTSA exemption for a no-controls robotaxi (Jul 30, 2026), fares starting in Las Vegas"
+      "label": "Zoox's federal cap on paid vehicles — first-ever NHTSA exemption for a no-controls robotaxi (Jul 30, 2026); paid rides in Las Vegas since Aug 10, airport route since Sep 3"
     },
     {
       "id": "stat-tsla",
       "value": null,
-      "label": "TSLA change since Sep 1, 2026 close ($356.09) \u2014 live via Finnhub"
+      "label": "TSLA change since Sep 1, 2026 close ($356.09) — live via Finnhub"
     }
   ]
 }

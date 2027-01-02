@@ -1,0 +1,1899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotaxi Watch — Tesla, Waymo & Zoox expansion, live TSLA price, and the in-car ad market</title>
+<meta name="description" content="Tesla robotaxi vs Waymo vs Zoox, compared side by side with live TSLA stock price and the emerging in-car advertising market — sources labeled verified or speculative.">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon-64.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+<link rel="shortcut icon" href="favicon.ico">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Robotaxi Watch — Tesla, Waymo & Zoox expansion, live TSLA price">
+<meta property="og:description" content="Tesla robotaxi vs Waymo vs Zoox, compared side by side with live TSLA stock price and the emerging in-car advertising market — sources labeled verified or speculative.">
+<meta property="og:image" content="https://cyberwatchclub.netlify.app/og-image.png">
+<meta property="og:url" content="https://cyberwatchclub.netlify.app">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Robotaxi Watch — Tesla, Waymo & Zoox expansion, live TSLA price">
+<meta name="twitter:description" content="Tesla robotaxi vs Waymo vs Zoox, compared side by side with live TSLA stock price and the emerging in-car advertising market.">
+<meta name="twitter:image" content="https://cyberwatchclub.netlify.app/og-image.png">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<style>
+  :root{
+    --bg: #101215;
+    --panel: #1a1e24;
+    --panel-line: #2a2f38;
+    --card: #171b20;
+    --text: #eef0f2;
+    --muted: #8b939b;
+    --live: #ffd23f;
+    --planned: #5aa9e6;
+    --zoox: #4de8a8;
+    --apollo: #ff9f5a;
+    --unclear: #545c64;
+    --up: #4caf7d;
+    --down: #ff5d6c;
+    --verified: #4caf7d;
+    --speculation: #e2a23f;
+    --glow-live: rgba(255,210,63,0.35);
+    --glow-planned: rgba(90,169,230,0.35);
+  }
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; }
+  body{
+    background:
+      radial-gradient(1100px 500px at 12% -10%, rgba(255,210,63,0.06), transparent 60%),
+      radial-gradient(900px 500px at 90% 0%, rgba(90,169,230,0.06), transparent 55%),
+      var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "SF Pro Text", "Inter", Arial, sans-serif;
+    line-height: 1.45;
+    padding-bottom: 64px;
+  }
+  header{
+    padding: 32px 32px 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .header-car-bg{
+    position: absolute;
+    top: -30px;
+    right: -30px;
+    width: 460px;
+    max-width: 55%;
+    height: auto;
+    opacity: 0.16;
+    filter: grayscale(0.4) brightness(0.85);
+    -webkit-mask-image: radial-gradient(ellipse at 65% 35%, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 72%);
+    mask-image: radial-gradient(ellipse at 65% 35%, rgba(0,0,0,1) 35%, rgba(0,0,0,0) 72%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .eyebrow, header h1, .sub, .info-btn{
+    position: relative;
+    z-index: 2;
+  }
+  .eyebrow{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--muted);
+    margin: 0 0 8px;
+  }
+  h1{
+    margin: 0;
+    font-size: 44px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+  h1 span{ color: var(--live); text-shadow: 0 0 24px var(--glow-live); }
+  .logo-swap{
+    height: 78px;
+    width: auto;
+    display: block;
+    margin-right: -6px;
+    margin-top: 14px;
+    filter: drop-shadow(0 0 14px rgba(255,255,255,0.12));
+  }
+  .sub{
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 8px;
+    max-width: 680px;
+  }
+  .ticker-wrap{
+    background: #0c0e11;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+    box-shadow: 0 -1px 0 rgba(255,210,63,0.18), 0 -12px 32px rgba(0,0,0,0.55);
+  }
+  main{
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 16px;
+    padding: 0 24px;
+    margin-top: 16px;
+  }
+  .split{
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 16px;
+    margin: 16px 24px 0;
+  }
+  @media (max-width: 880px){
+    main{ grid-template-columns: 1fr; }
+    .split{ grid-template-columns: 1fr; }
+  }
+  section.panel{
+    background: var(--card);
+    border: 1px solid var(--panel-line);
+    border-radius: 16px;
+    padding: 24px 28px 32px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+  }
+  section.panel.standalone{
+    margin: 16px 24px 0;
+  }
+  .panel h2{
+    font-size: 22px;
+    text-transform: none;
+    letter-spacing: -0.005em;
+    font-weight: 800;
+    margin: 0 0 6px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .panel h2::before{
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--live);
+    box-shadow: 0 0 10px var(--glow-live);
+    display: inline-block;
+    flex-shrink: 0;
+  }
+  .panel .panel-note{
+    font-size: 12.5px;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  #map{
+    height: 460px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-line);
+    background: #14171a;
+  }
+  .leaflet-popup-pane{ z-index: 900 !important; }
+  #world-map{
+    height: 320px;
+    border-radius: 12px;
+    border: 1px solid var(--panel-line);
+    background: #14171a;
+  }
+  .legend{
+    margin-top: 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .legend-row{
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .legend-row:last-child{ margin-bottom: 0; }
+  .legend-label{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    color: #6b7480;
+    margin-right: 4px;
+  }
+  .legend span.item{ display:inline-flex; align-items:center; gap:6px; }
+  .dot{ width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .dot.tesla{ background: var(--live); box-shadow: 0 0 6px var(--glow-live); }
+  .dot.waymo{ background: var(--planned); box-shadow: 0 0 6px var(--glow-planned); }
+  .dot.zoox{ background: var(--zoox); box-shadow: 0 0 6px rgba(77,232,168,0.4); }
+  .dot.solid{ background: var(--text); opacity: 0.9; }
+  .dot.faded{ background: var(--text); opacity: 0.3; border: 1px dashed var(--muted); }
+
+  .news-item{
+    padding: 14px 0;
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .news-item:last-child{ border-bottom: none; }
+  .tag-row{ display:flex; gap: 6px; margin-bottom: 7px; flex-wrap: wrap; }
+  .tag{
+    display: inline-block;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.03em;
+    padding: 3px 9px;
+    border-radius: 999px;
+    border: 1px solid transparent;
+  }
+  .tag.cybercab{ background: rgba(255,210,63,0.12); color: var(--live); border-color: rgba(255,210,63,0.3); }
+  .tag.ad{ background: rgba(255,93,108,0.12); color: var(--down); border-color: rgba(255,93,108,0.3); }
+  .tag.auto{ background: rgba(139,147,155,0.12); color: var(--muted); border-color: rgba(139,147,155,0.25); }
+  .tag.zoox{ background: rgba(77,232,168,0.12); color: var(--zoox); border-color: rgba(77,232,168,0.3); }
+  .tag.verified{ background: rgba(76,175,125,0.12); color: var(--verified); border-color: rgba(76,175,125,0.3); }
+  .tag.speculation{ background: rgba(226,162,63,0.12); color: var(--speculation); border-color: rgba(226,162,63,0.3); }
+  .tag.regulation{ background: rgba(192,132,252,0.12); color: #c084fc; border-color: rgba(192,132,252,0.3); }
+  .tag.disputed{ background: rgba(226,162,63,0.12); color: var(--speculation); border-color: rgba(226,162,63,0.3); }
+  .news-title{
+    font-size: 14.5px;
+    font-weight: 600;
+    margin: 0 0 4px;
+  }
+  .news-meta{
+    font-size: 12px;
+    color: var(--muted);
+  }
+  footer{
+    padding: 24px 32px 30px;
+    margin: 16px 24px 0;
+    color: var(--muted);
+    font-size: 12px;
+    border-top: 1px solid var(--panel-line);
+  }
+  a { color: var(--planned); }
+
+  .info-btn{
+    position: absolute;
+    top: 32px;
+    right: 32px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    color: var(--text);
+    font-size: 17px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: box-shadow .2s, border-color .2s, color .2s;
+  }
+  .info-btn:hover{ border-color: var(--live); color: var(--live); box-shadow: 0 0 16px var(--glow-live); }
+
+  .modal-overlay{
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    backdrop-filter: blur(3px);
+  }
+  .modal-overlay.open{ display: flex; }
+  .modal-box{
+    background: var(--card);
+    border: 1px solid var(--panel-line);
+    border-radius: 16px;
+    padding: 28px 30px;
+    max-width: 620px;
+    max-height: 80vh;
+    overflow-y: auto;
+    position: relative;
+    box-shadow: 0 0 0 1px rgba(255,210,63,0.08), 0 20px 60px rgba(0,0,0,0.6);
+  }
+  .modal-close{
+    position: absolute;
+    top: 14px;
+    right: 16px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 22px;
+    cursor: pointer;
+    line-height: 1;
+  }
+  .modal-close:hover{ color: var(--text); }
+
+  .stats-bar{
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 12px;
+    padding: 16px 24px 4px;
+    position: relative;
+    overflow: visible;
+  }
+  .scroll-taxi{
+    position: absolute;
+    top: -10px;
+    left: 24px;
+    width: 60px;
+    height: 60px;
+    pointer-events: none;
+    z-index: 50;
+    will-change: transform;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,0.5));
+    transform: translateX(0);
+  }
+  #scroll-taxi{
+    position: static;
+    display: inline-block;
+    top: auto;
+    left: auto;
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+  }
+  @media (max-width: 700px){
+    #scroll-taxi{ display: none; }
+    #scroll-taxi-2{ display: none; }
+  }
+  @media (max-width: 980px){
+    .stats-bar{ grid-template-columns: repeat(2, 1fr); }
+  }
+  .verified-strip{
+    margin: 0 24px;
+  }
+  .stat{
+    background: var(--card);
+    border: 1px solid var(--panel-line);
+    border-radius: 14px;
+    padding: 20px 18px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+  }
+  .stat:hover{
+    border-color: rgba(255,210,63,0.35);
+    box-shadow: 0 0 22px rgba(255,210,63,0.12);
+    transform: translateY(-2px);
+  }
+  .stat .icon{
+    font-size: 30px;
+    margin-bottom: 12px;
+    opacity: 0.9;
+    align-self: flex-end;
+  }
+  .stat .icon.lottie{
+    width: 44px;
+    height: 44px;
+    opacity: 1;
+    align-self: flex-end;
+  }
+  .icon-cluster{
+    display: flex;
+    align-items: flex-end;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 48px;
+    margin-bottom: 12px;
+    align-self: stretch;
+  }
+  .icon-cluster .lottie{ margin-bottom: 0; }
+  .stat .num{
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1;
+    color: #ffffff;
+  }
+  .stat .num.accent{ color: var(--live); text-shadow: 0 0 18px var(--glow-live); }
+  .stat .num.mono-accent{ color: var(--down); text-shadow: 0 0 18px rgba(255,93,108,0.35); }
+  .stat .label{
+    margin-top: 8px;
+    font-size: 12px;
+    color: #ffffff;
+    line-height: 1.4;
+  }
+
+  .compare-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+    margin-top: 4px;
+  }
+  .compare-table th, .compare-table td{
+    text-align: left;
+    padding: 10px 10px;
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .compare-table tbody tr:hover{ background: rgba(255,255,255,0.02); }
+  .compare-table th{
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .compare-table td.tesla{ color: var(--live); font-weight: 600; }
+  .compare-table td.waymo{ color: var(--planned); font-weight: 600; }
+  .compare-table td.zoox{ color: var(--zoox); font-weight: 600; }
+  .compare-table td.apollo{ color: #ffffff; font-weight: 600; }
+  .watchlist-table{
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .watchlist-table th, .watchlist-table td{
+    text-align: left;
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--panel-line);
+  }
+  .watchlist-table tbody tr:hover{ background: rgba(255,255,255,0.02); }
+  .watchlist-table th{
+    color: var(--muted);
+    font-weight: 600;
+    font-size: 11.5px;
+  }
+  .watchlist-table td.ticker{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    color: var(--live);
+    font-weight: 700;
+  }
+  .watchlist-table td.cat{
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .verified-stamp{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 10.5px;
+    color: var(--muted);
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .verified-stamp .dot-ok{
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--verified);
+    box-shadow: 0 0 8px rgba(76,175,125,0.7);
+    display: inline-block;
+    animation: pulse-glow 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse-glow{
+    0%, 100% { box-shadow: 0 0 4px rgba(76,175,125,0.5); }
+    50% { box-shadow: 0 0 12px rgba(76,175,125,0.9); }
+  }
+  .source-note{
+    font-size: 11px;
+    color: var(--muted);
+    margin-top: 10px;
+  }
+
+  .timeline{ list-style: none; margin: 0; padding: 0; }
+  .timeline li{
+    padding: 10px 0 10px 16px;
+    border-left: 2px solid var(--panel-line);
+    position: relative;
+    margin-left: 4px;
+  }
+  .timeline li::before{
+    content: "";
+    position: absolute;
+    left: -6px;
+    top: 14px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--live);
+    box-shadow: 0 0 8px var(--glow-live);
+  }
+  .timeline .t-date{
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .timeline .t-title{
+    font-size: 13.5px;
+    font-weight: 600;
+    margin-top: 2px;
+  }
+
+  .notify-form{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+  }
+  .notify-form input[type=email]{
+    flex: 1;
+    min-width: 220px;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    color: var(--text);
+    padding: 11px 14px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .notify-form input[type=email]:focus{
+    outline: none;
+    border-color: var(--live);
+    box-shadow: 0 0 0 3px rgba(255,210,63,0.15);
+  }
+  .notify-form button{
+    background: var(--live);
+    color: #101215;
+    border: none;
+    font-weight: 700;
+    padding: 11px 20px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: box-shadow .2s, transform .2s;
+  }
+  .notify-form button:hover{ box-shadow: 0 0 20px var(--glow-live); transform: translateY(-1px); }
+
+  .coffee-panel{
+    background: linear-gradient(135deg, rgba(255,210,63,0.08), rgba(90,169,230,0.06)), var(--card);
+  }
+  .coffee-inner{
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .coffee-btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--live);
+    color: #101215;
+    font-weight: 800;
+    font-size: 15px;
+    padding: 14px 26px;
+    border-radius: 999px;
+    text-decoration: none;
+    white-space: nowrap;
+    box-shadow: 0 0 24px var(--glow-live);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .coffee-btn:hover{
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 0 36px var(--glow-live);
+  }
+  .coffee-cup{ font-size: 18px; }
+
+  .table-scroll{
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  .safety-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 20px;
+  }
+  @media (max-width: 700px){
+    .safety-grid{ grid-template-columns: 1fr; }
+  }
+  .safety-card{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 12px;
+    padding: 16px 18px;
+  }
+  .safety-card-label{
+    font-size: 11.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin-bottom: 10px;
+  }
+  .safety-card-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 6px 0;
+    border-bottom: 1px solid var(--panel-line);
+    font-size: 13.5px;
+    color: #fff;
+  }
+  .safety-card-row:last-of-type{ border-bottom: none; }
+  .callout-box{
+    background: rgba(255,93,108,0.06);
+    border: 1px solid rgba(255,93,108,0.25);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-top: 20px;
+  }
+  .live-feed-toggle{
+    display: block;
+    width: 100%;
+    margin-top: 12px;
+    padding: 10px;
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    color: var(--live);
+    font-size: 13px;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+  }
+  .live-feed-toggle:hover{ border-color: var(--live); }
+  .rider-grid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-top: 16px;
+  }
+  @media (max-width: 700px){
+    .rider-grid{ grid-template-columns: 1fr; }
+  }
+  .rider-card{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 12px;
+    padding: 18px;
+    text-align: center;
+  }
+  .rider-card .rider-operator{
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .rider-card .rider-stars{
+    font-size: 22px;
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .rider-card .rider-score{
+    font-size: 28px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .rider-card .rider-count{
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 6px;
+  }
+  .rider-card a{
+    display: block;
+    margin-top: 10px;
+    font-size: 11.5px;
+  }
+  .twitter-timeline{ border-radius: 12px !important; overflow: hidden; }
+  .reg-card{
+    background: var(--panel);
+    border: 1px solid var(--panel-line);
+    border-radius: 12px;
+    padding: 16px 18px;
+    margin-bottom: 12px;
+  }
+  .reg-card-head{
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+  }
+  .reg-card-state{
+    font-size: 15px;
+    font-weight: 800;
+    color: #fff;
+  }
+  .reg-status-dot{
+    width: 8px; height: 8px; border-radius: 50%;
+    display: inline-block;
+  }
+  .reg-status-dot.live{ background: var(--verified); box-shadow: 0 0 6px rgba(76,175,125,0.6); }
+  .reg-status-dot.planned{ background: var(--planned); box-shadow: 0 0 6px rgba(90,169,230,0.5); }
+  .reg-status-dot.unclear{ background: var(--muted); }
+  .reg-framework{
+    font-size: 12.5px;
+    color: var(--speculation);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .reg-detail{
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .reg-sources{
+    margin-top: 8px;
+    font-size: 11.5px;
+  }
+  .reg-sources a{ margin-right: 12px; }
+  .map-panel-watermark{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    padding: 40px 0 20px;
+    opacity: 0.16;
+    position: sticky;
+    top: 90px;
+  }
+  .map-panel-watermark img{
+    height: 150px;
+    width: auto;
+  }
+  .map-panel-watermark span{
+    font-size: 52px;
+    font-weight: 800;
+    color: var(--live);
+    letter-spacing: -0.01em;
+  }
+  .fleet-chart-wrap{
+    height: 160px;
+    position: relative;
+    overflow: hidden;
+  }
+  .fleet-chart-wrap canvas{
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .reveal{
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity .7s ease, transform .7s ease;
+  }
+  .skeleton-pulse{
+    animation: pulseOpacity 1.4s ease-in-out infinite;
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  @keyframes pulseOpacity{ 0%, 100% { opacity: 0.35; } 50% { opacity: 0.8; } }
+  .num-pulse{ animation: pulseOpacity 1.4s ease-in-out infinite; }
+  .reveal.visible{
+    opacity: 1;
+    transform: translateY(0);
+  }
+</style>
+</head>
+<body>
+
+<header style="position:relative;">
+  <img src="futurecab.png" alt="" class="header-car-bg">
+  <button id="about-btn" class="info-btn" aria-label="What this page is about">ⓘ</button>
+  <p class="eyebrow">OSINT-BASED EXPANSION &amp; MONETIZATION TRACKER</p>
+  <h1><img src="cyber_3x.png" alt="Cyber" class="logo-swap"><span>watch.club</span><span class="scroll-taxi" id="scroll-taxi"></span></h1>
+  <p class="sub">Live TSLA price, the US robotaxi race across Tesla, Waymo, and Zoox, and the emerging in-car advertising market — tracked side by side, from public sources, with each claim labeled verified or speculative.</p>
+</header>
+
+<div class="ticker-wrap">
+  <div class="tradingview-widget-container">
+    <div class="tradingview-widget-container__widget"></div>
+    <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js" async>
+    {
+      "symbols": [
+        { "proName": "NASDAQ:TSLA", "title": "Tesla" },
+        { "proName": "NASDAQ:NVDA", "title": "NVIDIA" },
+        { "proName": "NASDAQ:AMD", "title": "AMD" },
+        { "proName": "NASDAQ:AVGO", "title": "Broadcom" },
+        { "proName": "NASDAQ:MU", "title": "Micron" },
+        { "proName": "NYSE:TSM", "title": "TSMC" },
+        { "proName": "NASDAQ:ASML", "title": "ASML" },
+        { "proName": "NASDAQ:GOOGL", "title": "Alphabet" },
+        { "proName": "NASDAQ:MSFT", "title": "Microsoft" },
+        { "proName": "NASDAQ:AMZN", "title": "Amazon" },
+        { "proName": "NASDAQ:META", "title": "Meta" },
+        { "proName": "NASDAQ:PLTR", "title": "Palantir" },
+        { "proName": "NASDAQ:SYM", "title": "Symbotic" },
+        { "proName": "NYSE:ABB", "title": "ABB" },
+        { "proName": "NYSE:ROK", "title": "Rockwell" },
+        { "proName": "NASDAQ:ISRG", "title": "Intuitive Surgical" }
+      ],
+      "showSymbolLogo": true,
+      "colorTheme": "dark",
+      "isTransparent": false,
+      "displayMode": "adaptive",
+      "locale": "en"
+    }
+    </script>
+  </div>
+</div>
+
+<div class="verified-strip" style="padding-top:8px;">
+  <span class="verified-stamp"><span class="dot-ok"></span>Figures last verified: <span id="stats-last-verified" class="js-last-verified"></span></span>
+</div>
+<div class="stats-bar">
+  <div class="stat">
+    <div class="icon lottie" id="car-icon"></div>
+    <div class="num" id="stat-cities-num">8</div>
+    <div class="label" id="stat-cities-label">unsupervised US cities for Tesla — Texas and Florida</div>
+  </div>
+  <div class="stat">
+    <div class="icon-cluster">
+      <div class="icon lottie" id="fleet-icon-small" style="width:32px;height:32px;"></div>
+      <div class="icon lottie" id="fleet-icon-big" style="width:48px;height:48px;"></div>
+    </div>
+    <div class="num" id="stat-fleet-num">2,862</div>
+    <div class="label" id="stat-fleet-label">vehicles on the Texas driverless register (Dec 23, 2026) — registered, not necessarily active</div>
+  </div>
+  <div class="stat">
+    <div class="icon lottie" id="monetization-icon"></div>
+    <div class="num mono-accent" id="stat-monetization-num">$472B</div>
+    <div class="label" id="stat-monetization-label">UBS projection for the "in-car monetization" market by 2030 — speculative, not a Tesla plan</div>
+  </div>
+  <div class="stat">
+    <div class="icon lottie" id="waymo-icon"></div>
+    <div class="num" id="stat-waymo-num">15</div>
+    <div class="label" id="stat-waymo-label">active Waymo cities — operating at a much larger scale</div>
+  </div>
+  <div class="stat">
+    <div class="icon lottie" id="rides-icon"></div>
+    <div class="num" id="stat-rides-num">~925K</div>
+    <div class="label" id="stat-rides-label">Waymo paid rides in the last week (Dec 2026) — for comparison</div>
+  </div>
+  <div class="stat">
+    <div class="icon lottie" id="zoox-icon"></div>
+    <div class="num" id="stat-zoox-num">500K+</div>
+    <div class="label" id="stat-zoox-label">Zoox free riders in Las Vegas (Jun 2026) — no fares yet, still expanding</div>
+  </div>
+  <div class="stat">
+    <div class="icon lottie" id="tsla-icon"></div>
+    <div class="num num-pulse" id="tsla-live-pct">—</div>
+    <div class="label" id="stat-tsla-label">TSLA change since Sep 1, 2026 close ($356.09) — live via Finnhub</div>
+  </div>
+</div>
+
+<main>
+  <section class="panel">
+    <h2>Where each robotaxi operator is available</h2>
+    <p class="panel-note">City-level status from public announcements, covering Tesla, Waymo, and Zoox together. Exact street-level geofence boundaries aren't officially published — this is the most detailed level that can be sourced and verified. Colors mark the operator; solid markers are live service, faded/dashed markers are testing or announced. Shaded states have a sourced regulatory framework — click a state for details.</p>
+    <div id="map"></div>
+    <div class="legend">
+      <div class="legend-row">
+        <span class="legend-label">OPERATOR</span>
+        <span class="item"><span class="dot tesla"></span>Tesla</span>
+        <span class="item"><span class="dot waymo"></span>Waymo</span>
+        <span class="item"><span class="dot zoox"></span>Zoox</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">STATUS</span>
+        <span class="item"><span class="dot solid"></span>Live service</span>
+        <span class="item"><span class="dot faded"></span>Testing / announced, not yet live to the public</span>
+      </div>
+      <div class="legend-row">
+        <span class="legend-label">STATE REGULATION</span>
+        <span class="item"><span class="dot" style="background:#4caf7d;"></span>Live framework</span>
+        <span class="item"><span class="dot" style="background:#5aa9e6;"></span>Planned / partial</span>
+        <span class="item"><span class="dot" style="background:#8b939b;"></span>Unclear / low-confidence</span>
+      </div>
+    </div>
+    <div class="map-panel-watermark">
+      <img src="cyber_3x.png" alt="Cyber watch.club">
+      <span>watch.club</span>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Latest findings</h2>
+    <p class="panel-note">Collected by the cybercab_watcher.py script — every item is labeled verified (traceable to an official statement) or speculation (analyst/press estimate).</p>
+    <p class="verified-stamp" style="margin-bottom:14px;"><span class="dot-ok"></span>Feed last checked: <span id="feed-last-checked" class="js-last-verified"></span></p>
+
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag cybercab">CYBERCAB</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Tesla's H1 2026 expansion focuses on the Sun Belt</p>
+      <p class="news-meta">Update: Miami went live Jul 3; Phoenix and Las Vegas are still listed by Tesla as "coming soon" (Dec 2026)</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag ad">MONETIZATION</span>
+        <span class="tag speculation">SPECULATION</span>
+      </div>
+      <p class="news-title">UBS estimate: "in-car monetization" could be a $472B market by 2030</p>
+      <p class="news-meta">Analyst forecast, not an official Tesla announcement</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag cybercab">CYBERCAB</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Five Texas cities now run without a safety monitor</p>
+      <p class="news-meta">Austin, Dallas, Houston, plus Fort Worth (Nov 2) and San Antonio (Nov 9)</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag cybercab">CYBERCAB</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Cybercab publicly launched in Austin, Sep 3 — paid rides began the next day</p>
+      <p class="news-meta">No steering wheel/pedals, 163 kW motor, 47.6 kWh pack, ~290-300 mi EPA-adjusted range est. — AFP/Kuwait Times, Motor1</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag cybercab">CYBERCAB</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Tesla now runs unsupervised in 8 cities across Texas and Florida</p>
+      <p class="news-meta">Florida: Miami (Jul 3), Orlando &amp; Tampa (Jul 21), driverless from day one per Tesla's AI lead; public Cybercab rides in Miami since Dec 10</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag cybercab">CYBERCAB</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Tesla Robotaxi passes 1 million unsupervised miles driven</p>
+      <p class="news-meta">Wikipedia, citing Tesla's Q2 2026 investor deck — a cumulative figure across all unsupervised cities</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag zoox">ZOOX</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Zoox wins first-ever federal approval to charge fares with no steering wheel</p>
+      <p class="news-meta">NHTSA exemption, Jul 30, 2026 — capped at 2,500 vehicles/year for 2 years; fares start in Las Vegas first</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag cybercab">CYBERCAB</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Nevada: 10-vehicle interim permit in July, then full approval for up to 5,000</p>
+      <p class="news-meta">Interim permit Jul 27 (Strip only, 45 mph); Nevada Transportation Authority approved Tesla (5,000), Uber and Waymo (1,000 each) on Aug 20, 2026. No public Tesla launch confirmed yet</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag ad">MONETIZATION</span>
+        <span class="tag speculation">SPECULATION</span>
+      </div>
+      <p class="news-title">Analyst take: free or sponsored rides covered by ads</p>
+      <p class="news-meta">Whole Mars Catalog (Aug 8, 2026) — speculation, not a Tesla plan</p>
+    </div>
+    <div class="news-item">
+      <div class="tag-row">
+        <span class="tag zoox">ZOOX</span>
+        <span class="tag verified">VERIFIED</span>
+      </div>
+      <p class="news-title">Zoox started paid rides in Las Vegas on Aug 10 — after 500,000+ free riders</p>
+      <p class="news-meta">Amazon-owned, no steering wheel or pedals; airport–Strip route launched Sep 3; SF still in testing</p>
+    </div>
+
+    <p class="panel-note" style="margin-top:20px; padding-top:16px; border-top:1px solid var(--panel-line);">
+      <strong style="color:#fff;">Live feed</strong> — auto-collected by the GitHub Action, not yet human-reviewed. Treat as leads, not confirmed facts, until they're promoted to the curated list above.
+    </p>
+    <div id="live-feed-list"><p class="skeleton-pulse">Loading latest headlines…</p></div>
+  </section>
+</main>
+
+<div id="about-modal-overlay" class="modal-overlay">
+  <div class="modal-box">
+    <button id="about-modal-close" class="modal-close" aria-label="Close">&times;</button>
+    <h2 style="margin-top:0;">What this page is about</h2>
+    <p class="panel-note" style="font-size:13.5px; line-height:1.6;">
+      This page tracks two things equally, not one as the headline and one as an afterthought: how far the
+      robotaxi race has actually gotten (Tesla, Waymo, and Zoox, side by side — not just Tesla's version of
+      the story), and whether the "in-car monetization" idea (ads or sponsorships paying for rides) turns
+      into a real product or stays speculation. Every item below is labeled verified or speculative, so
+      the two don't get blurred together.
+    </p>
+    <p class="panel-note" style="font-size:13.5px; line-height:1.6;">
+      Tesla unveiled the Cybercab in October 2024 and launched a Model Y/Model 3-based robotaxi service in
+      Austin in June 2025, since expanded unsupervised to Dallas, Houston, Miami, Orlando, and Tampa, plus a
+      supervised pilot in the SF Bay Area. Waymo and Zoox are further along by most
+      public metrics (rides, fleet size, city count) — the comparison table below spells out the gap rather
+      than assuming Tesla is ahead by default.
+    </p>
+    <p class="panel-note" style="font-size:13.5px; line-height:1.6;">
+      This is not a spotting app — it won't tell you where to catch a ride or log a sighting. For that,
+      <a href="https://robotaxitracker.com" target="_blank" rel="noopener">robotaxitracker.com</a> (community license-plate
+      and ride-receipt tracking) and <a href="https://www.basenor.com" target="_blank" rel="noopener">basenor.com</a>
+      (Tesla accessories with a robotaxi news blog) both do that well. This page exists for the angle they don't
+      cover as a primary focus: the stock, the multi-operator scale gap, and the monetization story, in one place.
+    </p>
+    <p class="panel-note" style="font-size:13.5px; line-height:1.6;">
+      Everything on this page comes from one of four places: (1) a live TSLA price feed, (2) a GitHub Action that
+      checks the news every 6 hours and drops fresh headlines into the "Live feed," (3) a small number of hand-verified
+      figures (fleet size, city status) that get updated when a new number is confirmed, and (4) federal safety
+      filings — every US operator of a self-driving system is legally required to report crashes to NHTSA, which is
+      the single most credible data source used here. Nothing is scraped from social media or presented as fact
+      without a link back to where it came from.
+    </p>
+    <p class="panel-note" style="font-size:13.5px; line-height:1.6;">
+      Global context (Apollo Go's footprint in China and the Gulf) and a broader AI/robotics stock watchlist are
+      included too, on the idea that the robotaxi race doesn't move in isolation from the chips, compute, and
+      automation companies underneath it.
+    </p>
+    <div style="margin-top:20px; padding-top:18px; border-top:1px solid var(--panel-line); display:flex; justify-content:center;">
+      <a href="https://www.buymeacoffee.com/pzhvkfw2cby" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#FFDD00; color:#101215; font-weight:800; padding:10px 20px; border-radius:999px; text-decoration:none; font-size:14px;">
+        ☕ Buy me a coffee
+      </a>
+    </div>
+  </div>
+</div>
+
+<section class="split">
+  <section class="panel">
+    <h2>TSLA share price</h2>
+    <p class="panel-note">A live chart, not just a snapshot price — use the dates on the right to line up robotaxi news with price moves.</p>
+    <div class="tradingview-widget-container">
+      <div class="tradingview-widget-container__widget"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/external-embedding/embed-widget-mini-symbol-overview.js" async>
+      {
+        "symbol": "NASDAQ:TSLA",
+        "width": "100%",
+        "height": 320,
+        "locale": "en",
+        "dateRange": "12M",
+        "colorTheme": "dark",
+        "isTransparent": true,
+        "autosize": false,
+        "largeChartUrl": ""
+      }
+      </script>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Key dates to check against the chart</h2>
+    <p class="panel-note">The free live-chart widget can't overlay markers directly, so line these up against the chart above by date.</p>
+    <ul class="timeline">
+      <li><div class="t-date">Oct 2024</div><div class="t-title">Cybercab unveiled at "We, Robot"</div></li>
+      <li><div class="t-date">Jun 2025</div><div class="t-title">Robotaxi launches in Austin, safety monitor onboard</div></li>
+      <li><div class="t-date">Aug 2025</div><div class="t-title">Testing begins without a safety monitor in Texas</div></li>
+      <li><div class="t-date">Late 2025 – early 2026</div><div class="t-title">Service expands to Dallas and Houston</div></li>
+      <li><div class="t-date">H1 2026</div><div class="t-title">Sun Belt expansion announced: Phoenix, Miami</div></li>
+      <li><div class="t-date">Jul 3, 2026</div><div class="t-title">Miami goes live, unsupervised from day one</div></li>
+      <li><div class="t-date">Jul 21, 2026</div><div class="t-title">Orlando &amp; Tampa go live — 18 days after Miami</div></li>
+      <li><div class="t-date">Sep 2026</div><div class="t-title">Cybercab launched publicly in Austin — rides began Sep 4</div><div class="news-meta" style="margin-top:2px;"><a href="https://kuwaittimes.com/article/49197/business/tesla-launches-driverless-cybercab-service-in-austin/" target="_blank" rel="noopener">AFP/Kuwait Times →</a></div></li>
+      <li><div class="t-date">Sep 3, 2026</div><div class="t-title">NHTSA opens Audit Query AQ26002 into the Cybercab's FMVSS self-certification; stock fell ~6% on an analyst note calling the launch event "underwhelming"</div></li>
+      <li><div class="t-date">Sep 26, 2026</div><div class="t-title">TX fleet registrations reach 546 (420 Model Y Robotaxi + 126 Cybercab) — roughly double the Sep 2 figure</div><div class="news-meta" style="margin-top:2px;"><a href="https://www.teslaoracle.com/" target="_blank" rel="noopener">Tesla Oracle →</a></div></li>
+          <li><div class="t-date">Nov 2 &amp; 9, 2026</div><div class="t-title">Unsupervised service launches in Fort Worth (Nov 2) and San Antonio (Nov 9) — Tesla's 5th Texas city</div></li>
+      <li><div class="t-date">Dec 3, 2026</div><div class="t-title">California CPUC Decision 26-12-001 requires public disclosure of AV operating domains; Tesla's driverless-testing permit application confirmed by the DMV on Dec 16</div></li>
+      <li><div class="t-date">Dec 10, 2026</div><div class="t-title">Public Cybercab rides begin in Miami — third Cybercab city, first outside Texas</div></li>
+      <li><div class="t-date">Dec 15, 2026</div><div class="t-title">EU committee (TCMV) votes to approve supervised FSD — formal Commission act expected Jan 2027</div></li>
+      <li><div class="t-date">Dec 22, 2026</div><div class="t-title">Waymo year in review: 15 cities, 7,000+ vehicles, 925,000+ rides in a week</div></li>
+      <li><div class="t-date">Dec 23, 2026</div><div class="t-title">Texas driverless register hits 2,862 Tesla vehicles (2,128 Cybercab + 734 Model Y) — a record +416 in one day; registered, not necessarily active</div></li>
+    </ul>
+  </section>
+</section>
+
+<section class="panel standalone" id="fleet-panel" style="position:relative;">
+  <div class="scroll-taxi" id="scroll-taxi-2"></div>
+  <h2>Tesla robotaxi fleet — the trend, not just today's number</h2>
+  <p class="panel-note">Circles are confirmed; faded diamonds are auto-detected from a headline and not yet human-verified; the orange triangle marks a disputed figure — hover any point for details. The dashed line marks Musk's own end-of-2026 target.</p>
+  <div class="fleet-chart-wrap">
+    <p id="fleet-chart-loading" class="skeleton-pulse" style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%);">Loading chart…</p>
+    <canvas id="fleet-trend-chart"></canvas>
+  </div>
+  <p id="fleet-growth-note" class="panel-note" style="margin:10px 0 0; color:#fff; font-weight:600;"></p>
+  <ul id="fleet-source-list" class="source-note" style="list-style:none; padding:0; margin-top:10px;"></ul>
+  <p class="verified-stamp" style="margin-top:10px;"><span class="dot-ok"></span>Auto-checked by the GitHub Action: <span id="fleet-last-checked"></span></p>
+</section>
+
+<section class="panel standalone">
+  <h2>Safety incident tracker — NHTSA-mandated crash reports</h2>
+  <p class="panel-note">Every company operating an Automated Driving System (ADS) on US public roads is legally required to report crashes to NHTSA under Standing General Order 2021-01, within 1–10 days of the event. This is the highest-credibility data source available — a mandatory federal filing, not a press release.</p>
+
+  <div class="table-scroll">
+    <canvas id="safety-incidents-chart" height="70"></canvas>
+  </div>
+
+  <div class="safety-grid" id="safety-grid"></div>
+
+  <div class="callout-box" id="safety-callout"></div>
+  <div class="callout-box" id="safety-audit-callout" style="margin-top:12px;"></div>
+
+  <ul class="source-note" id="safety-sources" style="list-style:none; padding:0; margin-top:14px;"></ul>
+  <p class="verified-stamp" style="margin-top:10px;"><span class="dot-ok"></span>Figures last verified: <span id="safety-last-verified" class="js-last-verified"></span></p>
+</section>
+
+<section class="panel standalone">
+  <h2>Rider satisfaction — App Store ratings</h2>
+  <p class="panel-note">Every operator with a public rider app has a star rating and review count on the App Store. Take these with a grain of salt: app reviews skew heavily toward enthusiastic early adopters, and quiet dissatisfaction rarely gets typed out — a near-perfect score says more about who bothers to review than about the ride itself.</p>
+  <div class="rider-grid" id="rider-grid"></div>
+  <p class="verified-stamp" style="margin-top:14px;"><span class="dot-ok"></span>Figures last verified: <span id="rider-last-verified" class="js-last-verified"></span></p>
+</section>
+
+<section class="panel standalone">
+  <h2>FSD (Supervised) in Europe — country-by-country approval</h2>
+  <p class="panel-note">Not a robotaxi service, but the same underlying stack — and the fastest-moving regulatory story on this page. Once the Netherlands granted approval, other EU states could recognize it without re-testing, twelve countries approved it nationally in eight months, and on Dec 15 the EU committee voted yes.</p>
+  <div class="table-scroll">
+    <table class="watchlist-table" id="fsd-europe-table"></table>
+  </div>
+  <div class="callout-box" id="fsd-skepticism-box" style="margin-top:16px;"></div>
+  <p class="panel-note" id="fsd-eu-vote-context" style="margin-top:16px;"></p>
+  <ul class="source-note" id="fsd-europe-sources" style="list-style:none; padding:0; margin-top:10px;"></ul>
+  <p class="verified-stamp" style="margin-top:10px;"><span class="dot-ok"></span>Figures last verified: <span id="fsd-last-verified" class="js-last-verified"></span></p>
+</section>
+
+<section class="panel standalone">
+  <h2>Common questions</h2>
+  <p class="panel-note" style="font-size:13.5px; line-height:1.6;">
+    <strong style="color:#fff;">Is Tesla's robotaxi bigger than Waymo's?</strong><br>
+    Not by any public ride metric. Waymo runs in 15 cities with 7,000+ vehicles and 925,000+ paid rides in
+    a single week (Dec 2026); Tesla runs unsupervised in 8 cities (Austin, Dallas, Fort Worth, Houston, San Antonio,
+    Miami, Orlando, Tampa) plus a Bay Area service with human drivers. Tesla's fleet is growing fast on paper — 2,862
+    vehicles on the Texas driverless register on Dec 23, 2026 (2,128 Cybercab + 734 Model Y), up from 546 in late
+    September — but registered is not the same as active, and Tesla has not published ride numbers.
+  </p>
+  <p class="panel-note" style="font-size:13.5px; line-height:1.6; margin-top:14px;">
+    <strong style="color:#fff;">Does TSLA stock move on robotaxi news?</strong><br>
+    It can — expansion announcements, safety-monitor removal, and analyst notes on monetization have all
+    coincided with price moves. This page pairs the live TSLA chart with a dated list of robotaxi events
+    so you can check that for yourself, rather than take a headline's word for it.
+  </p>
+  <p class="panel-note" style="font-size:13.5px; line-height:1.6; margin-top:14px;">
+    <strong style="color:#fff;">What is "in-car advertising" for robotaxis?</strong><br>
+    The idea that ads or sponsorships shown on a robotaxi's screen could subsidize or replace the fare.
+    No operator has an official program as of this writing — the $472B-by-2030 figure above is a UBS
+    market estimate, not a product announcement.
+  </p>
+</section>
+
+<section class="panel standalone">
+  <h2>Stocks we're watching — the AI / robotics ecosystem</h2>
+  <p class="panel-note">Robotaxi expansion doesn't move Tesla alone — it's part of a wider AI-hardware and robotics chain worth tracking with the same lens.</p>
+  <div class="table-scroll"><table class="watchlist-table">
+    <tr><th>Ticker</th><th>Company</th><th>Focus</th><th>Category</th></tr>
+    <tr><td class="ticker">TSLA</td><td>Tesla</td><td>Optimus + Robotaxi + AI</td><td class="cat">Robotics / Autonomy</td></tr>
+    <tr><td class="ticker">NVDA</td><td>NVIDIA</td><td>AI compute + the robotics "brain"</td><td class="cat">AI Infrastructure</td></tr>
+    <tr><td class="ticker">AMD</td><td>AMD</td><td>AI chips, edge computing</td><td class="cat">AI Chips</td></tr>
+    <tr><td class="ticker">AVGO</td><td>Broadcom</td><td>AI accelerators + networking</td><td class="cat">AI Infrastructure</td></tr>
+    <tr><td class="ticker">MU</td><td>Micron</td><td>AI memory / HBM</td><td class="cat">AI Memory</td></tr>
+    <tr><td class="ticker">TSM</td><td>TSMC</td><td>Manufactures the most advanced AI chips</td><td class="cat">Semiconductor</td></tr>
+    <tr><td class="ticker">ASML</td><td>ASML</td><td>Chipmaking equipment, effectively critical infrastructure</td><td class="cat">Semiconductor</td></tr>
+    <tr><td class="ticker">GOOGL</td><td>Alphabet</td><td>Gemini + Waymo</td><td class="cat">AI / Autonomy</td></tr>
+    <tr><td class="ticker">MSFT</td><td>Microsoft</td><td>Azure + AI ecosystem</td><td class="cat">AI Cloud</td></tr>
+    <tr><td class="ticker">AMZN</td><td>Amazon</td><td>AI + warehouse robotics + AWS</td><td class="cat">AI / Robotics</td></tr>
+    <tr><td class="ticker">META</td><td>Meta</td><td>AI models + AI hardware</td><td class="cat">AI</td></tr>
+    <tr><td class="ticker">PLTR</td><td>Palantir</td><td>AI software / enterprise AI</td><td class="cat">AI Software</td></tr>
+    <tr><td class="ticker">SYM</td><td>Symbotic</td><td>AI-driven warehouse robotics</td><td class="cat">Robotics</td></tr>
+    <tr><td class="ticker">ABB</td><td>ABB</td><td>Industrial robotics + automation</td><td class="cat">Robotics</td></tr>
+    <tr><td class="ticker">ROK</td><td>Rockwell Automation</td><td>Industrial automation</td><td class="cat">Robotics</td></tr>
+    <tr><td class="ticker">ISRG</td><td>Intuitive Surgical</td><td>Surgical robotics</td><td class="cat">Robotics</td></tr>
+  </table></div>
+</section>
+
+<section class="panel standalone">
+  <h2>Tesla vs Waymo vs Zoox vs Apollo Go</h2>
+  <p class="panel-note">Tesla's registered fleet is growing fast, but the number of cars actually carrying riders is unconfirmed, and Waymo still operates at a much larger scale. Apollo Go is included for global context — it operates almost entirely outside the US.</p>
+  <div class="table-scroll"><table class="compare-table">
+    <tr><th></th><th>Tesla</th><th>Waymo</th><th>Zoox</th><th>Apollo Go</th></tr>
+    <tr><td>Active cities</td><td class="tesla">8 unsupervised (TX + FL) + SF Bay Area with drivers</td><td class="waymo">15 (US)</td><td class="zoox">1 paid (Las Vegas) + SF testing</td><td class="apollo">30 (Oct 2026; mostly China + Gulf)</td></tr>
+    <tr><td>Reported fleet</td><td class="tesla">2,862 on the Texas register (Dec 23, 2026): 2,128 Cybercab + 734 Model Y — registered, active count unconfirmed</td><td class="waymo">7,000+ vehicles</td><td class="zoox">not publicly disclosed</td><td class="apollo">not publicly disclosed</td></tr>
+    <tr><td>Rides / week</td><td class="tesla">no public data</td><td class="waymo">~925,000 (week to Dec 22)</td><td class="zoox">paid since Aug 10, no ride data</td><td class="apollo">no public weekly figure</td></tr>
+    <tr><td>Cumulative miles / rides</td><td class="tesla">~19M est. autonomous miles (Tesla's own counter, Dec 27) — not rides</td><td class="waymo">420M+ driverless miles (rides total not published)</td><td class="zoox">500,000+ free riders (through Jul 2026); 3M+ miles</td><td class="apollo">23M+ rides (Q2 2026); 390M+ km (Oct 31)</td></tr>
+    <tr><td>Sensors</td><td class="tesla">cameras only</td><td class="waymo">camera + lidar + radar</td><td class="zoox">camera + lidar + radar</td><td class="apollo">camera + lidar + radar</td></tr>
+    <tr><td>Vehicle design</td><td class="tesla">Cybercab: 2 seats, no wheel/pedals</td><td class="waymo">retrofitted Jaguar I-Pace</td><td class="zoox">purpose-built, no wheel/pedals, seats 4</td><td class="apollo">retrofitted + purpose-built mix</td></tr>
+    <tr><td>Latest funding</td><td class="tesla">—</td><td class="waymo">$16B (Feb 2026)</td><td class="zoox">— (Amazon-owned)</td><td class="apollo">— (Baidu subsidiary)</td></tr>
+  </table></div>
+  <p class="source-note">Sources: Texas DMV driverless register via basenor.com / TheNextWeb (Tesla fleet), Waymo year in review (Dec 22, 2026), Baidu Q3 2026 results (Nov 16), Fox Business / Axios (Zoox), teslanorth (Tesla miles counter).</p>
+  <p class="verified-stamp" style="margin-top:8px;"><span class="dot-ok"></span>Table last verified: <span class="js-last-verified"></span></p>
+</section>
+
+<section class="panel standalone">
+  <h2>Apollo Go — global footprint</h2>
+  <p class="panel-note" style="color:#ffffff;">Baidu's Apollo Go operates almost entirely outside the US — a separate, world-scale map to keep the main US operator map readable.</p>
+  <p class="verified-stamp" style="margin-bottom:10px;"><span class="dot-ok"></span>Cities last verified: <span class="js-last-verified"></span></p>
+  <div id="world-map"></div>
+  <div class="legend">
+    <div class="legend-row">
+      <span class="item" style="color:#ffffff;"><span class="dot" style="background:var(--apollo);"></span>Apollo Go city</span>
+    </div>
+  </div>
+</section>
+
+<section class="panel standalone coffee-panel">
+  <div class="coffee-inner">
+    <div>
+      <h2 style="border:none; padding:0;">Was this useful?</h2>
+      <p class="panel-note" style="margin-bottom:0;">If this page saved you time digging through headlines, a coffee keeps it running — and funds the next feature.</p>
+    </div>
+    <script type="text/javascript" src="https://cdnjs.buymeacoffee.com/1.0.0/button.prod.min.js" data-name="bmc-button" data-slug="pzhvkfw2cby" data-color="#FFDD00" data-emoji="☕"  data-font="Cookie" data-text="Buy me a coffee" data-outline-color="#000000" data-font-color="#000000" data-coffee-color="#ffffff" ></script>
+  </div>
+</section>
+
+<section class="panel standalone">
+  <h2>Latest from @simonfaiatt</h2>
+  <p class="panel-note">Updates, threads, and takes on the robotaxi race as they happen — posted directly to X/Twitter.</p>
+  <a class="twitter-timeline" data-height="600" data-theme="dark" data-chrome="noheader nofooter transparent" href="https://twitter.com/simonfaiatt?ref_src=twsrc%5Etfw">Tweets by @simonfaiatt</a>
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+</section>
+
+<footer>
+  <strong style="color:#fff;">Not financial advice.</strong> This page is an independent, OSINT-based news
+  and data aggregator. Nothing here is a recommendation to buy, sell, or hold any security. Verify anything
+  important yourself before making financial decisions.
+  <br><br>
+  Data sources: public news and official statements. Last updated by hand: <span class="js-last-verified"></span>.
+  <br><br>
+  Telegram and Twitter channels are planned and will connect to this page later.
+  <br><br>
+  <strong style="color:#fff;">For developers:</strong> the live feed above is powered by a plain JSON file at
+  <code>/news.json</code>, refreshed automatically by a scheduled GitHub Action — feel free to fetch it yourself
+  (title, link, source, category, published) if you want to build something on top of it.
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+<script>
+  const carIconEl = document.getElementById('car-icon');
+  const CAR_ICON_DATA = {"v": "5.12.1", "fr": 60, "ip": 0, "op": 90, "w": 430, "h": 430, "nm": "wired-flat-832-taxi", "ddd": 0, "assets": [{"id": "comp_1", "nm": "hover-pinch", "fr": 60, "layers": [{"ddd": 0, "ind": 1, "ty": 4, "nm": "road 3", "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [212, 338, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [-3, 123, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0]], "o": [[0, 0], [0, 0]], "v": [[190.25, 130.5], [-185, 130.5]], "c": false}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "tm", "s": {"a": 1, "k": [{"i": {"x": [0.833], "y": [0.833]}, "o": {"x": [0.167], "y": [0.167]}, "t": 70, "s": [0]}, {"t": 90, "s": [100]}], "ix": 1}, "e": {"a": 1, "k": [{"i": {"x": [0.833], "y": [0.833]}, "o": {"x": [0.167], "y": [0.167]}, "t": 60, "s": [0]}, {"t": 80, "s": [100]}], "ix": 2}, "o": {"a": 0, "k": 0, "ix": 3}, "m": 1, "ix": 2, "nm": "Trim Paths 1", "mn": "ADBE Vector Filter - Trim", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 7, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "Shape 1", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}], "ip": 60, "op": 91, "st": 60, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 2, "ty": 4, "nm": "road 2", "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [212, 338, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [-3, 123, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0]], "o": [[0, 0], [0, 0]], "v": [[190.25, 130.5], [-185, 130.5]], "c": false}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "tm", "s": {"a": 1, "k": [{"i": {"x": [0.833], "y": [0.833]}, "o": {"x": [0.167], "y": [0.167]}, "t": 40, "s": [0]}, {"t": 60, "s": [100]}], "ix": 1}, "e": {"a": 1, "k": [{"i": {"x": [0.833], "y": [0.833]}, "o": {"x": [0.167], "y": [0.167]}, "t": 30, "s": [0]}, {"t": 50, "s": [100]}], "ix": 2}, "o": {"a": 0, "k": 0, "ix": 3}, "m": 1, "ix": 2, "nm": "Trim Paths 1", "mn": "ADBE Vector Filter - Trim", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 7, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "Shape 1", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}], "ip": 30, "op": 61, "st": 30, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 3, "ty": 4, "nm": "road", "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [212, 338, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [-3, 123, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0]], "o": [[0, 0], [0, 0]], "v": [[190.25, 130.5], [-185, 130.5]], "c": false}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "tm", "s": {"a": 1, "k": [{"i": {"x": [0.833], "y": [0.833]}, "o": {"x": [0.167], "y": [0.167]}, "t": 10, "s": [0]}, {"t": 30, "s": [100]}], "ix": 1}, "e": {"a": 1, "k": [{"i": {"x": [0.833], "y": [0.833]}, "o": {"x": [0.167], "y": [0.167]}, "t": 0, "s": [0]}, {"t": 20, "s": [100]}], "ix": 2}, "o": {"a": 0, "k": 0, "ix": 3}, "m": 1, "ix": 2, "nm": "Trim Paths 1", "mn": "ADBE Vector Filter - Trim", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 7, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "Shape 1", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}], "ip": 0, "op": 31, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 4, "ty": 3, "nm": "Wheels", "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 1, "k": [{"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 0, "s": [215, 305, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 20, "s": [195, 305, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 60, "s": [232.429, 305, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"t": 90, "s": [215, 305, 0]}], "ix": 2, "l": 2}, "a": {"a": 0, "k": [215, 305, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "ip": 0, "op": 1800, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 5, "ty": 4, "nm": "vector 6 :M", "parent": 4, "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 1, "k": [{"i": {"x": [0.716], "y": [1.004]}, "o": {"x": [0.098], "y": [0]}, "t": 0, "s": [0]}, {"t": 90, "s": [1080]}], "ix": 10}, "p": {"a": 0, "k": [110.393, 305, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [110, 305, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[-22.091, 0], [-4.385, 1.652], [11.467, 0], [0, 22.091], [-15.134, 5.702], [0, -10.624]], "o": [[4.963, 0], [-7.293, 7.731], [-22.091, 0], [0, -17.128], [-6.757, 7.163], [0, 22.091]], "v": [[20.45, 28.722], [34.55, 26.166], [5.45, 38.722], [-34.55, -1.278], [-8.651, -38.722], [-19.55, -11.278]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [104.55, 306.278], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 6", "np": 1, "cix": 2, "bm": 1, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"d": 1, "ty": "el", "s": {"a": 0, "k": [80, 80], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "nm": "Ellipse Path 1", "mn": "ADBE Vector Shape - Ellipse", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [110, 305], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 8", "np": 1, "cix": 2, "bm": 0, "ix": 2, "mn": "ADBE Vector Group", "hd": false}], "ip": 0, "op": 300, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 6, "ty": 4, "nm": "vector 7 :M", "parent": 4, "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 1, "k": [{"i": {"x": [0.716], "y": [1.004]}, "o": {"x": [0.098], "y": [0]}, "t": 0, "s": [0]}, {"t": 90, "s": [1080]}], "ix": 10}, "p": {"a": 0, "k": [320.393, 305, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [320, 305, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[-22.091, 0], [-4.385, 1.652], [11.467, 0], [0, 22.091], [-15.134, 5.702], [0, -10.624]], "o": [[4.963, 0], [-7.293, 7.731], [-22.091, 0], [0, -17.128], [-6.757, 7.163], [0, 22.091]], "v": [[20.45, 28.722], [34.55, 26.166], [5.45, 38.722], [-34.55, -1.278], [-8.651, -38.722], [-19.55, -11.278]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [314.55, 306.278], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 7", "np": 1, "cix": 2, "bm": 1, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[-22.091, 0], [0, 22.091], [22.091, 0], [0, -22.091]], "o": [[22.091, 0], [0, -22.091], [-22.091, 0], [0, 22.091]], "v": [[0, 40], [40, 0], [0, -40], [-40, 0]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [320, 305], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 9", "np": 1, "cix": 2, "bm": 0, "ix": 2, "mn": "ADBE Vector Group", "hd": false}], "ip": 0, "op": 300, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 7, "ty": 4, "nm": "Badge", "parent": 8, "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [215, 255, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [215, 255, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [275, 245], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 6", "np": 1, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [235, 245], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 7", "np": 1, "cix": 2, "bm": 0, "ix": 2, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [255, 265], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 8", "np": 1, "cix": 2, "bm": 0, "ix": 3, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [215, 265], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 9", "np": 1, "cix": 2, "bm": 0, "ix": 4, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [195, 245], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 110", "np": 1, "cix": 2, "bm": 0, "ix": 5, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [175, 265], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 111", "np": 1, "cix": 2, "bm": 0, "ix": 6, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ty": "rc", "d": 1, "s": {"a": 0, "k": [20, 20], "ix": 2}, "p": {"a": 0, "k": [0, 0], "ix": 3}, "r": {"a": 0, "k": 3, "ix": 4}, "nm": "Rectangle Path 1", "mn": "ADBE Vector Shape - Rect", "hd": false}, {"ty": "st", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 3}, "o": {"a": 0, "k": 100, "ix": 4}, "w": {"a": 0, "k": 2, "ix": 5}, "lc": 2, "lj": 2, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Stroke", "hd": false, "cl": "primary"}, {"ty": "fl", "c": {"a": 0, "k": [0.227, 0.2, 0.278, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".primary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "primary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 3, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [155, 245], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 112", "np": 1, "cix": 2, "bm": 0, "ix": 7, "mn": "ADBE Vector Group", "hd": false}], "ip": 0, "op": 1800, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 8, "ty": 3, "nm": "Car", "parent": 4, "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 1, "k": [{"i": {"x": [0.667], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 0, "s": [0]}, {"i": {"x": [0.667], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 7, "s": [1]}, {"i": {"x": [0.667], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 22, "s": [-1]}, {"i": {"x": [0.667], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 35, "s": [1]}, {"i": {"x": [0.667], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 48, "s": [-1]}, {"i": {"x": [0.667], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 62, "s": [1]}, {"i": {"x": [0.2], "y": [1]}, "o": {"x": [0.333], "y": [0]}, "t": 74, "s": [-1]}, {"t": 90, "s": [0]}], "ix": 10}, "p": {"a": 1, "k": [{"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 0, "s": [217.5, 291, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 14, "s": [217.5, 296, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 28, "s": [217.5, 291, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 41, "s": [217.5, 296, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.667, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 55, "s": [217.5, 291, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"i": {"x": 0.2, "y": 1}, "o": {"x": 0.333, "y": 0}, "t": 69, "s": [217.5, 296, 0], "to": [0, 0, 0], "ti": [0, 0, 0]}, {"t": 90, "s": [217.5, 291, 0]}], "ix": 2, "l": 2}, "a": {"a": 0, "k": [217.5, 291, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "ip": 0, "op": 1800, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 9, "ty": 4, "nm": "vector :M", "parent": 8, "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [217.5, 210, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [217.5, 210, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0], [0, 0], [0, 0], [-8.379, 0]], "o": [[0, 0], [0, 0], [0, 0], [2.897, -7.863], [0, 0]], "v": [[14.079, -7.5], [8.553, 7.5], [-14.079, 7.5], [-13.374, 5.586], [5.393, -7.5]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [1, 0.78, 0.22, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".secondary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "secondary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [98.553, 122.5], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 1, "cix": 2, "bm": 1, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [5.943, 0], [0, 0], [2.897, -7.863], [0, 0], [0, 0]], "o": [[-3.8, -4.569], [0, 0], [-8.379, 0], [0, 0], [0, 0], [0, 0]], "v": [[85.524, -0.288], [70.146, -7.5], [-72.528, -7.5], [-91.295, 5.586], [-92, 7.5], [92, 7.5]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [1, 0.78, 0.22, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".secondary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "secondary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [176.474, 122.5], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 2", "np": 1, "cix": 2, "bm": 0, "ix": 2, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0], [0, 0], [0, 0]], "o": [[0, 0], [0, 0], [0, 0], [0, 0]], "v": [[7.5, -10], [-7.5, -10], [-7.5, 10], [7.5, 10]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [1, 0.78, 0.22, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".secondary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "secondary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [157.5, 200], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 3", "np": 1, "cix": 2, "bm": 1, "ix": 3, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0], [0, 0], [0, 0]], "o": [[0, 0], [0, 0], [0, 0], [0, 0]], "v": [[7.5, -50.5], [-7.5, -50.5], [-7.5, 50.5], [7.5, 50.5]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [1, 0.78, 0.22, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".secondary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "secondary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [157.5, 165.5], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 4", "np": 1, "cix": 2, "bm": 0, "ix": 4, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 1.657], [0, 0], [0, 0], [0, -11.046], [0, 0], [-1.657, 0], [0, 0], [0, 1.657], [0, 0], [0, 0]], "o": [[0, 0], [0, 0], [-11.046, 0], [0, 0], [0, 1.657], [0, 0], [1.657, 0], [0, 0], [0, 0], [-1.657, 0]], "v": [[-162.5, 19.5], [-162.5, -47.5], [-167.5, -47.5], [-187.5, -27.5], [-187.5, 44.5], [-184.5, 47.5], [184.5, 47.5], [187.5, 44.5], [187.5, 22.5], [-159.5, 22.5]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [1, 0.78, 0.22, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".secondary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "secondary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [217.5, 257.5], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 110", "np": 1, "cix": 2, "bm": 1, "ix": 5, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, -22.091], [0, 0], [1.657, 0], [0, 0], [0, 1.657], [0, 0], [-11.046, 0], [0, 0]], "o": [[0, 0], [0, 1.657], [0, 0], [-1.657, 0], [0, 0], [0, -11.046], [0, 0], [22.091, 0]], "v": [[187.5, -7.5], [187.5, 44.5], [184.5, 47.5], [-184.5, 47.5], [-187.5, 44.5], [-187.5, -27.5], [-167.5, -47.5], [147.5, -47.5]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [1, 0.78, 0.22, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".secondary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "secondary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [217.5, 257.5], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 111", "np": 1, "cix": 2, "bm": 0, "ix": 6, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[-0.722, 1.959], [0, 0], [0, 0], [2.897, -7.863], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "o": [[0, 0], [0, 0], [-8.379, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [-2.087, 0]], "v": [[-108.513, 18.463], [-82.368, -52.5], [-91.054, -52.5], [-109.821, -39.414], [-140, 42.5], [-140, 52.5], [140, 52.5], [140, 42.5], [123.368, 22.5], [-105.698, 22.5]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.294, 0.702, 0.992, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".quaternary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "quaternary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [195, 167.5], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 112", "np": 1, "cix": 2, "bm": 1, "ix": 7, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0, 0], [0, 0], [0, 0], [0.467, -1.268], [0, 0], [0, 0]], "o": [[0, 0], [0, 0], [0, 0], [-0.69, 1.119], [0, 0], [0, 0], [0, 0]], "v": [[140, 47.75], [140, 37.75], [68.9, -47.75], [-108.078, -47.75], [-109.821, -44.164], [-140, 37.75], [-140, 47.75]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.294, 0.702, 0.992, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".quaternary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "quaternary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [195, 172.25], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 113", "np": 1, "cix": 2, "bm": 0, "ix": 8, "mn": "ADBE Vector Group", "hd": false}], "ip": 0, "op": 300, "st": 0, "ct": 1, "bm": 0}, {"ddd": 0, "ind": 10, "ty": 4, "nm": "vector :M 2", "parent": 8, "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [160, 98.25, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [160, 98.25, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "shapes": [{"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[0, 0], [0.439, -1.171], [0, 0], [0, 0], [0, 0]], "o": [[-1.251, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "v": [[-0.421, -20], [-3.23, -18.053], [-17.5, 20], [2.5, 20], [17.5, -20]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.922, 0.902, 0.937, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".tertiary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "tertiary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [137.5, 95], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 50, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 8", "np": 1, "cix": 2, "bm": 1, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "gr", "it": [{"ty": "gr", "it": [{"ind": 0, "ty": "sh", "ix": 1, "ks": {"a": 0, "k": {"i": [[-1.251, 0], [0, 0], [-0.439, -1.171], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0]], "o": [[0, 0], [1.251, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0, 0], [0.439, -1.171]], "v": [[-22.921, -23.25], [22.921, -23.25], [25.73, -21.303], [40, 16.75], [40, 23.25], [-40, 23.25], [-40, 16.75], [-25.73, -21.303]], "c": true}, "ix": 2}, "nm": "Path 1", "mn": "ADBE Vector Shape - Group", "hd": false}, {"ty": "fl", "c": {"a": 0, "k": [0.922, 0.902, 0.937, 1], "ix": 4}, "o": {"a": 0, "k": 100, "ix": 5}, "r": 1, "bm": 0, "nm": ".tertiary", "mn": "ADBE Vector Graphic - Fill", "hd": false, "cl": "tertiary"}, {"ty": "tr", "p": {"a": 0, "k": [0, 0], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector", "np": 2, "cix": 2, "bm": 0, "ix": 1, "mn": "ADBE Vector Group", "hd": false}, {"ty": "tr", "p": {"a": 0, "k": [160, 98.25], "ix": 2}, "a": {"a": 0, "k": [0, 0], "ix": 1}, "s": {"a": 0, "k": [100, 100], "ix": 3}, "r": {"a": 0, "k": 0, "ix": 6}, "o": {"a": 0, "k": 100, "ix": 7}, "sk": {"a": 0, "k": 0, "ix": 4}, "sa": {"a": 0, "k": 0, "ix": 5}, "nm": "Transform"}], "nm": "vector 221", "np": 1, "cix": 2, "bm": 0, "ix": 2, "mn": "ADBE Vector Group", "hd": false}], "ip": 0, "op": 300, "st": 0, "ct": 1, "bm": 0}]}], "layers": [{"ddd": 0, "ind": 1, "ty": 3, "nm": "control", "sr": 1, "ks": {"o": {"a": 0, "k": 0, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [0, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [0, 0, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "ef": [{"ty": 5, "nm": "primary", "np": 3, "mn": "ADBE Color Control", "ix": 1, "en": 1, "ef": [{"ty": 2, "nm": "Color", "mn": "ADBE Color Control-0001", "ix": 1, "v": {"a": 0, "k": [0.227, 0.2, 0.278], "ix": 1}}]}, {"ty": 5, "nm": "secondary", "np": 3, "mn": "ADBE Color Control", "ix": 2, "en": 1, "ef": [{"ty": 2, "nm": "Color", "mn": "ADBE Color Control-0001", "ix": 1, "v": {"a": 0, "k": [1, 0.78, 0.22], "ix": 1}}]}, {"ty": 5, "nm": "tertiary", "np": 3, "mn": "ADBE Color Control", "ix": 3, "en": 1, "ef": [{"ty": 2, "nm": "Color", "mn": "ADBE Color Control-0001", "ix": 1, "v": {"a": 0, "k": [0.922, 0.902, 0.937], "ix": 1}}]}, {"ty": 5, "nm": "quaternary", "np": 3, "mn": "ADBE Color Control", "ix": 4, "en": 1, "ef": [{"ty": 2, "nm": "Color", "mn": "ADBE Color Control-0001", "ix": 1, "v": {"a": 0, "k": [0.294, 0.702, 0.992], "ix": 1}}]}], "ip": 0, "op": 241, "st": 0, "bm": 0}, {"ddd": 0, "ind": 3, "ty": 0, "nm": "hover-pinch", "refId": "comp_1", "sr": 1, "ks": {"o": {"a": 0, "k": 100, "ix": 11}, "r": {"a": 0, "k": 0, "ix": 10}, "p": {"a": 0, "k": [215, 215, 0], "ix": 2, "l": 2}, "a": {"a": 0, "k": [215, 215, 0], "ix": 1, "l": 2}, "s": {"a": 0, "k": [100, 100, 100], "ix": 6, "l": 2}}, "ao": 0, "w": 430, "h": 430, "ip": 0, "op": 100, "st": 0, "bm": 0}], "markers": [{"tm": 0, "cm": "default:hover-pinch", "dr": 90}], "props": {}};
+  const carAnim = lottie.loadAnimation({
+    container: carIconEl,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    animationData: CAR_ICON_DATA
+  });
+  carIconEl.addEventListener('mouseenter', () => carAnim.play());
+  carIconEl.addEventListener('mouseleave', () => carAnim.stop());
+
+  lottie.loadAnimation({
+    container: document.getElementById('scroll-taxi'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    animationData: CAR_ICON_DATA
+  });
+
+  lottie.loadAnimation({
+    container: document.getElementById('scroll-taxi-2'),
+    renderer: 'svg',
+    loop: true,
+    autoplay: true,
+    animationData: CAR_ICON_DATA
+  });
+
+  const waymoIconEl = document.getElementById('waymo-icon');
+  const waymoAnim = lottie.loadAnimation({
+    container: waymoIconEl,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    path: 'waymo-icon.json'
+  });
+  waymoIconEl.addEventListener('mouseenter', () => waymoAnim.play());
+  waymoIconEl.addEventListener('mouseleave', () => waymoAnim.stop());
+
+  ['fleet-icon-small', 'fleet-icon-big'].forEach(id => {
+    const el = document.getElementById(id);
+    const anim = lottie.loadAnimation({
+      container: el,
+      renderer: 'svg',
+      loop: false,
+      autoplay: false,
+      path: 'car-icon.json'
+    });
+    el.addEventListener('mouseenter', () => anim.play());
+    el.addEventListener('mouseleave', () => anim.stop());
+  });
+
+
+  const zooxIconEl = document.getElementById('zoox-icon');
+  const zooxAnim = lottie.loadAnimation({
+    container: zooxIconEl,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    path: 'zoox-icon.json'
+  });
+  zooxIconEl.addEventListener('mouseenter', () => zooxAnim.play());
+  zooxIconEl.addEventListener('mouseleave', () => zooxAnim.stop());
+
+  const ridesIconEl = document.getElementById('rides-icon');
+  const ridesAnim = lottie.loadAnimation({
+    container: ridesIconEl,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    path: 'rides-icon.json'
+  });
+  ridesIconEl.addEventListener('mouseenter', () => ridesAnim.play());
+  ridesIconEl.addEventListener('mouseleave', () => ridesAnim.stop());
+
+  fetch('fleet-history.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(fleetData => {
+      const points = fleetData.points;
+      if (!points || !points.length) throw new Error('empty');
+      const stamp = document.getElementById('fleet-last-checked');
+      if (stamp) stamp.textContent = fleetData.lastChecked || 'unknown';
+      document.getElementById('fleet-chart-loading').remove();
+      const ctx2d = document.getElementById('fleet-trend-chart').getContext('2d');
+      const glowFill = ctx2d.createLinearGradient(0, 0, 0, 160);
+      glowFill.addColorStop(0, 'rgba(255,210,63,0.35)');
+      glowFill.addColorStop(1, 'rgba(255,210,63,0)');
+
+      const MUSK_TARGET = 1000;
+      const MUSK_TARGET_LABEL = "Musk's target: 1,000 by end of 2026";
+
+      const dataLabelPlugin = {
+        id: 'fleetDataLabels',
+        afterDatasetsDraw(chart) {
+          const { ctx } = chart;
+          const meta = chart.getDatasetMeta(0);
+          ctx.save();
+          ctx.font = '700 13px ui-monospace, SF Mono, Menlo, monospace';
+          ctx.fillStyle = '#ffffff';
+          ctx.textAlign = 'center';
+          meta.data.forEach((point, i) => {
+            ctx.fillText(points[i].count, point.x, point.y - 16);
+          });
+          ctx.restore();
+        }
+      };
+
+      const targetLinePlugin = {
+        id: 'muskTargetLine',
+        afterDatasetsDraw(chart) {
+          const { ctx, chartArea, scales } = chart;
+          const y = scales.y.getPixelForValue(MUSK_TARGET);
+          if (y < chartArea.top || y > chartArea.bottom) return;
+          ctx.save();
+          ctx.strokeStyle = 'rgba(226,96,79,0.6)';
+          ctx.setLineDash([5, 4]);
+          ctx.lineWidth = 1.5;
+          ctx.beginPath();
+          ctx.moveTo(chartArea.left, y);
+          ctx.lineTo(chartArea.right, y);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.font = '600 10px ui-monospace, SF Mono, Menlo, monospace';
+          ctx.fillStyle = '#ff5d6c';
+          ctx.textAlign = 'left';
+          const labelY = (y - 8 < chartArea.top) ? y + 14 : y - 6;
+          ctx.fillText(MUSK_TARGET_LABEL, chartArea.left + 4, labelY);
+          ctx.restore();
+        }
+      };
+
+      new Chart(document.getElementById('fleet-trend-chart'), {
+        type: 'line',
+        plugins: [dataLabelPlugin, targetLinePlugin],
+        data: {
+          labels: points.map(p => p.label),
+          datasets: [{
+            label: 'Tesla robotaxi fleet (reported)',
+            data: points.map(p => p.count),
+            borderColor: '#ffd23f',
+            borderWidth: 3,
+            backgroundColor: glowFill,
+            tension: 0.35,
+            fill: true,
+            pointRadius: points.map(p => p.confirmed ? 6 : 5),
+            pointStyle: points.map(p => p.disputed ? 'triangle' : (p.confirmed ? 'circle' : 'rectRot')),
+            pointBackgroundColor: points.map(p => p.disputed ? '#e2a23f' : (p.confirmed ? '#ffd23f' : 'rgba(255,210,63,0.35)')),
+            pointBorderColor: '#101215',
+            pointBorderWidth: 2
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          layout: { padding: { top: 24 } },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: (ctx) => {
+                  const p = points[ctx.dataIndex];
+                  const lines = [p.confirmed ? `Source: ${p.source}` : `Unconfirmed — auto-detected from: "${p.source}"`];
+                  if (p.disputed) lines.push('', '⚠ Disputed: ' + p.disputeNote);
+                  return lines;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { ticks: { color: '#8b939b', font: { size: 11 } }, grid: { display: false } },
+            y: { display: false, beginAtZero: true, suggestedMax: MUSK_TARGET * 1.08 }
+          }
+        }
+      });
+
+      // Growth-rate callout, derived straight from the loaded points — no new data needed.
+      const growthParts = [];
+      for (let i = 1; i < points.length; i++) {
+        const prev = points[i - 1].count, cur = points[i].count;
+        const pct = Math.round(((cur - prev) / prev) * 100);
+        growthParts.push(`${prev} → ${cur} (${pct >= 0 ? '+' : ''}${pct}%)`);
+      }
+      document.getElementById('fleet-growth-note').textContent = growthParts.join('   ·   ');
+
+      // Clickable source list per point.
+      const sourceList = document.getElementById('fleet-source-list');
+      sourceList.innerHTML = points.map(p => {
+        const tag = p.confirmed ? '<span class="tag verified" style="margin-right:6px;">VERIFIED</span>' : '<span class="tag auto" style="margin-right:6px;">AUTO</span>';
+        const disputedTag = p.disputed ? '<span class="tag disputed" style="margin-right:6px;">DISPUTED</span>' : '';
+        const label = `${p.label}: ${p.count} vehicles`;
+        const disputeLine = p.disputed
+          ? `<br><span style="color:var(--speculation);">⚠ ${p.disputeNote}</span>${p.disputeLink ? ` <a href="${p.disputeLink}" target="_blank" rel="noopener">Details →</a>` : ''}`
+          : '';
+        return `<li style="margin-bottom:8px;">${tag}${disputedTag}${p.link ? `<a href="${p.link}" target="_blank" rel="noopener">${label}</a>` : label} — ${p.source}${disputeLine}</li>`;
+      }).join('');
+    })
+    .catch(() => {
+      const loadingEl = document.getElementById('fleet-chart-loading');
+      if (loadingEl) loadingEl.remove();
+      document.getElementById('fleet-trend-chart').outerHTML =
+        '<p class="panel-note">Fleet history not available yet — this loads from fleet-history.json once the site is deployed and the Action has run.</p>';
+    });
+
+  const monetizationIconEl = document.getElementById('monetization-icon');
+  const monetizationAnim = lottie.loadAnimation({
+    container: monetizationIconEl,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    path: 'monetization-icon.json'
+  });
+  monetizationIconEl.addEventListener('mouseenter', () => monetizationAnim.play());
+  monetizationIconEl.addEventListener('mouseleave', () => monetizationAnim.stop());
+
+  fetch('safety-incidents.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(safety => {
+      new Chart(document.getElementById('safety-incidents-chart'), {
+        type: 'bar',
+        data: {
+          labels: safety.operatorCounts.map(o => o.operator),
+          datasets: [{
+            label: safety.chartLabel || 'NHTSA-reported ADS incidents (cumulative)',
+            data: safety.operatorCounts.map(o => o.count),
+            backgroundColor: safety.operatorCounts.map(o => o.color),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { ticks: { color: '#8b939b' }, grid: { color: '#2a2f36' } },
+            y: { ticks: { color: '#fff', font: { weight: 600 } }, grid: { display: false } }
+          }
+        }
+      });
+
+      const rate = safety.crashRatePerMile;
+      const severityRows = safety.teslaSeverityBreakdown.map(r =>
+        `<div class="safety-card-row"><span>${r.label}</span><span style="color:#fff; font-weight:700;">${r.count}</span></div>`
+      ).join('');
+      document.getElementById('safety-grid').innerHTML = `
+        <div class="safety-card">
+          <div class="safety-card-label">Crash rate, early pilot period</div>
+          <div class="safety-card-row"><span class="tag cybercab">TESLA</span><span>${rate.tesla}</span></div>
+          <div class="safety-card-row"><span class="tag" style="background:rgba(90,169,230,0.12); color:var(--planned); border-color:rgba(90,169,230,0.3);">WAYMO</span><span>${rate.waymo}</span></div>
+          <p class="source-note" style="margin-top:8px;">${rate.note}</p>
+        </div>
+        <div class="safety-card">
+          <div class="safety-card-label">${safety.teslaSeverityLabel || "Tesla's reported incidents, by outcome"}</div>
+          ${severityRows}
+          <p class="source-note" style="margin-top:8px;">${safety.teslaSeverityNote || 'Zero high-speed impacts. Every incident occurred with a human safety monitor onboard.'}</p>
+        </div>
+      `;
+
+      document.getElementById('safety-callout').innerHTML = `
+        <div class="tag-row" style="margin-bottom:8px;">
+          <span class="tag verified">VERIFIED</span>
+          <span class="tag speculation" style="background:rgba(255,93,108,0.12); color:var(--down); border-color:rgba(255,93,108,0.3);">TRANSPARENCY GAP</span>
+        </div>
+        <p class="news-title" style="margin-bottom:6px;">Tesla redacted its crash narratives for months, citing "financial harm" — then reversed course</p>
+        <p class="news-meta">${safety.transparencyNote}</p>
+      `;
+
+      if (safety.auditQueryNote) {
+        document.getElementById('safety-audit-callout').innerHTML = `
+          <div class="tag-row" style="margin-bottom:8px;">
+            <span class="tag verified">VERIFIED</span>
+            <span class="tag speculation" style="background:rgba(255,210,63,0.12); color:var(--live); border-color:rgba(255,210,63,0.3);">REGULATORY</span>
+          </div>
+          <p class="news-title" style="margin-bottom:6px;">NHTSA opens an audit query into the Cybercab's safety self-certification</p>
+          <p class="news-meta">${safety.auditQueryNote}</p>
+        `;
+      }
+
+      document.getElementById('safety-sources').innerHTML = safety.sources.map(s =>
+        `<li style="margin-bottom:6px;"><a href="${s.link}" target="_blank" rel="noopener">${s.label}</a> — ${s.domain}</li>`
+      ).join('');
+
+      const stamp = document.getElementById('safety-last-verified');
+      if (stamp) stamp.textContent = safety.lastVerified;
+    })
+    .catch(() => {
+      document.getElementById('safety-incidents-chart').outerHTML =
+        '<p class="panel-note">Safety data not available yet — this loads from safety-incidents.json once the site is deployed.</p>';
+    });
+
+  fetch('rider-satisfaction.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(data => {
+      const rows = data.items;
+      document.getElementById('rider-grid').innerHTML = rows.map(r => `
+        <div class="rider-card">
+          <div class="rider-operator" style="color:${r.color};">${r.operator}</div>
+          <div class="rider-stars" style="color:${r.color};">${'★'.repeat(Math.round(r.rating))}${'☆'.repeat(5 - Math.round(r.rating))}</div>
+          <div class="rider-score">${r.rating.toFixed(1)}</div>
+          <div class="rider-count">${r.reviewCount} reviews — App Store, ${r.asOf}</div>
+          <a href="${r.link}" target="_blank" rel="noopener">View on App Store →</a>
+        </div>
+      `).join('');
+      const stamp = document.getElementById('rider-last-verified');
+      if (stamp) stamp.textContent = data.lastVerified;
+    })
+    .catch(() => {
+      document.getElementById('rider-grid').innerHTML =
+        '<p class="panel-note">Ratings not available yet — this loads from rider-satisfaction.json once the site is deployed.</p>';
+    });
+
+  fetch('fsd-europe.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(data => {
+      const rows = data.countries.map(c => {
+        const tierColor = c.tier === 'first' ? 'var(--live)' : (c.tier === 'pending' ? 'var(--muted)' : 'var(--verified)');
+        return `<tr><td class="ticker" style="color:${tierColor};">${c.country}</td><td>${c.date}</td><td class="cat" style="white-space:normal;">${c.status}</td></tr>`;
+      }).join('');
+      document.getElementById('fsd-europe-table').innerHTML =
+        `<tr><th>Country</th><th>Date</th><th>Status</th></tr>${rows}`;
+
+      document.getElementById('fsd-skepticism-box').innerHTML = `
+        <div class="tag-row" style="margin-bottom:8px;">
+          <span class="tag verified">VERIFIED</span>
+          <span class="tag speculation" style="background:rgba(255,93,108,0.12); color:var(--down); border-color:rgba(255,93,108,0.3);">REGULATOR SKEPTICISM</span>
+        </div>
+        <p class="news-title" style="margin-bottom:6px;">${data.skepticism.title}</p>
+        <p class="news-meta">${data.skepticism.note} <a href="${data.skepticism.link}" target="_blank" rel="noopener">Details →</a></p>
+      `;
+
+      document.getElementById('fsd-eu-vote-context').textContent = data.euVoteContext;
+
+      document.getElementById('fsd-europe-sources').innerHTML = data.sources.map(s =>
+        `<li style="margin-bottom:6px;"><a href="${s.link}" target="_blank" rel="noopener">${s.label}</a></li>`
+      ).join('');
+
+      const stamp = document.getElementById('fsd-last-verified');
+      if (stamp) stamp.textContent = data.lastVerified;
+    })
+    .catch(() => {
+      document.getElementById('fsd-europe-table').outerHTML =
+        '<p class="panel-note">FSD Europe data not available yet — this loads from fsd-europe.json once the site is deployed.</p>';
+    });
+
+  const aboutBtn = document.getElementById('about-btn');
+  const aboutOverlay = document.getElementById('about-modal-overlay');
+  const aboutClose = document.getElementById('about-modal-close');
+  aboutBtn.addEventListener('click', () => aboutOverlay.classList.add('open'));
+  aboutClose.addEventListener('click', () => aboutOverlay.classList.remove('open'));
+  aboutOverlay.addEventListener('click', (e) => { if (e.target === aboutOverlay) aboutOverlay.classList.remove('open'); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') aboutOverlay.classList.remove('open'); });
+
+  function animateNum(el, duration = 1300) {
+    const text = el.textContent.trim();
+    const match = text.match(/\d[\d,]*\.?\d*/);
+    if (!match) return;
+    const target = parseFloat(match[0].replace(/,/g,''));
+    const prefix = text.slice(0, match.index);
+    const suffix = text.slice(match.index + match[0].length);
+    const decimals = match[0].includes('.') ? match[0].split('.')[1].length : 0;
+    const comma = match[0].includes(',');
+    const fmt = v => { const t = v.toFixed(decimals); return comma ? Number(t).toLocaleString('en-US', {minimumFractionDigits: decimals, maximumFractionDigits: decimals}) : t; };
+    const start = performance.now();
+    function step(now) {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      el.textContent = prefix + fmt(target * eased) + suffix;
+      if (progress < 1) requestAnimationFrame(step);
+      else el.textContent = prefix + fmt(target) + suffix;
+    }
+    requestAnimationFrame(step);
+  }
+  // Scroll-triggered fade/slide-in for cards and sections
+  document.querySelectorAll('section.panel').forEach(el => el.classList.add('reveal'));
+  document.querySelectorAll('.stat').forEach((el, i) => {
+    el.classList.add('reveal');
+    el.style.transitionDelay = (i * 0.06) + 's';
+  });
+  document.querySelectorAll('.verified-strip').forEach(el => el.classList.add('reveal'));
+
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        const num = entry.target.querySelector('.num');
+        if (num) animateNum(num);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // A little taxi drives across a container as you scroll past it — reusable for any box.
+  function setupScrollTaxi(barSelector, taxiId) {
+    const bar = document.querySelector(barSelector);
+    const taxi = document.getElementById(taxiId);
+    if (!bar || !taxi) return;
+    let ticking = false;
+
+    function updateTaxi() {
+      const rect = bar.getBoundingClientRect();
+      const vh = window.innerHeight;
+      const total = rect.height + vh;
+      const traveled = vh - rect.top;
+      const progress = Math.min(1, Math.max(0, traveled / total));
+      const maxX = bar.clientWidth - 60;
+      taxi.style.transform = `translateX(${progress * maxX}px)`;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(updateTaxi);
+        ticking = true;
+      }
+    }, { passive: true });
+    window.addEventListener('resize', updateTaxi);
+    updateTaxi();
+  }
+
+  function setupHeaderTaxi(taxiId) {
+    const taxi = document.getElementById(taxiId);
+    if (!taxi) return;
+    let ticking = false;
+    const travelRange = 350; // px of page scroll to complete the drive-away
+    const maxX = 240; // how far right it travels, in px
+
+    function update() {
+      const progress = Math.min(1, Math.max(0, window.scrollY / travelRange));
+      taxi.style.transform = `translateX(${progress * maxX}px)`;
+      ticking = false;
+    }
+
+    window.addEventListener('scroll', () => {
+      if (!ticking) {
+        requestAnimationFrame(update);
+        ticking = true;
+      }
+    }, { passive: true });
+    update();
+  }
+
+  setupHeaderTaxi('scroll-taxi');
+  setupScrollTaxi('#fleet-panel', 'scroll-taxi-2');
+
+  // Single source of truth for every "last verified" stamp on the page.
+  // Update this one line whenever the underlying facts are re-checked.
+  const LAST_VERIFIED = "December 29, 2026";
+  document.querySelectorAll('.js-last-verified').forEach(el => { el.textContent = LAST_VERIFIED; });
+
+  fetch('stats.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(data => {
+      data.stats.forEach(s => {
+        const numEl = document.getElementById(s.id + '-num');
+        const labelEl = document.getElementById(s.id + '-label');
+        if (labelEl) labelEl.textContent = s.label;
+        if (numEl && s.value !== null) {
+          numEl.textContent = s.value;
+          animateNum(numEl);
+        }
+        // stat-tsla has no static value (num) — it's the live TSLA card, handled separately below.
+      });
+      const stamp = document.getElementById('stats-last-verified');
+      if (stamp) stamp.textContent = data.lastVerified;
+    })
+    .catch(() => { /* falls back to the static HTML values already in the page */ });
+
+  const FINNHUB_API_KEY = "dadvidhr01qtj63r2b10dadvidhr01qtj63r2b1g"; // free key: finnhub.io/register
+  const TSLA_BASELINE = 356.09; // TSLA close, Sep 1, 2026 — last verified close before the Cybercab event
+  const tslaIconEl = document.getElementById('tsla-icon');
+  const tslaIconAnim = lottie.loadAnimation({
+    container: tslaIconEl,
+    renderer: 'svg',
+    loop: false,
+    autoplay: false,
+    path: 'tsla-icon.json'
+  });
+  tslaIconEl.addEventListener('mouseenter', () => tslaIconAnim.play());
+  tslaIconEl.addEventListener('mouseleave', () => tslaIconAnim.stop());
+
+  const tslaLiveEl = document.getElementById('tsla-live-pct');
+  fetch(`https://finnhub.io/api/v1/quote?symbol=TSLA&token=${FINNHUB_API_KEY}`)
+    .then(r => r.json())
+    .then(data => {
+      const current = data.c;
+      if (!current) throw new Error('no price');
+      const pct = ((current - TSLA_BASELINE) / TSLA_BASELINE) * 100;
+      tslaLiveEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(1) + '%';
+      tslaLiveEl.style.color = pct >= 0 ? 'var(--verified)' : 'var(--down)';
+      tslaLiveEl.classList.remove('num-pulse');
+    })
+    .catch(() => { tslaLiveEl.textContent = 'N/A'; tslaLiveEl.classList.remove('num-pulse'); });
+
+  fetch('news.json')
+    .then(r => { if (!r.ok) throw new Error('not found'); return r.json(); })
+    .then(items => {
+      const list = document.getElementById('live-feed-list');
+      if (!items || !items.length) {
+        list.innerHTML = '<p class="panel-note">No auto-collected items yet — the Action hasn\'t run, or hasn\'t found anything new.</p>';
+        return;
+      }
+      const mostRecent = items.reduce((max, it) => {
+        const t = it.fetched_at ? new Date(it.fetched_at) : null;
+        return (t && (!max || t > max)) ? t : max;
+      }, null);
+      const feedStamp = document.getElementById('feed-last-checked');
+      if (feedStamp) {
+        feedStamp.textContent = mostRecent
+          ? mostRecent.toLocaleString('en-US', { month: 'long', day: 'numeric', year: 'numeric', hour: 'numeric', minute: '2-digit' }) + ' UTC'
+          : 'unknown';
+        feedStamp.classList.remove('js-last-verified');
+      }
+      const renderItem = item => `
+        <div class="news-item">
+          <div class="tag-row">
+            <span class="tag ${item.category === 'MONETIZATION' ? 'ad' : (item.category === 'SAFETY' ? 'zoox' : (item.category === 'REGULATION' ? 'regulation' : 'cybercab'))}">${item.category}</span>
+            <span class="tag auto">AUTO</span>
+          </div>
+          <p class="news-title"><a href="${item.link}" target="_blank" rel="noopener">${item.title}</a></p>
+          <p class="news-meta">${item.source || 'Unknown source'}${item.published ? ' — ' + item.published : ''}</p>
+        </div>
+      `;
+      const visible = items.slice(0, 5);
+      const rest = items.slice(5, 10);
+      let html = visible.map(renderItem).join('');
+      if (rest.length) {
+        html += `<div id="live-feed-rest" style="display:none;">${rest.map(renderItem).join('')}</div>`;
+        html += `<button id="live-feed-toggle" class="live-feed-toggle">Show ${rest.length} more ▾</button>`;
+      }
+      list.innerHTML = html;
+      const toggleBtn = document.getElementById('live-feed-toggle');
+      if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+          const restEl = document.getElementById('live-feed-rest');
+          const expanded = restEl.style.display !== 'none';
+          restEl.style.display = expanded ? 'none' : 'block';
+          toggleBtn.textContent = expanded ? `Show ${rest.length} more ▾` : 'Show less ▴';
+        });
+      }
+    })
+    .catch(() => {
+      document.getElementById('live-feed-list').innerHTML =
+        '<p class="panel-note">Live feed not connected yet — this only works once the page is deployed (e.g. GitHub Pages) alongside news.json and the GitHub Action has run at least once. Opening the file directly (file://) can\'t fetch it.</p>';
+    });
+</script>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const map = L.map('map', { zoomControl: true, scrollWheelZoom: false }).setView([33.5, -97], 4.2);
+
+  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+    maxZoom: 16
+  }).addTo(map);
+
+  map.createPane('labelsPane');
+  map.getPane('labelsPane').style.zIndex = 700;
+
+  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    opacity: 0.6,
+    pane: 'labelsPane'
+  }).addTo(map);
+
+  map.createPane('markersPane');
+  map.getPane('markersPane').style.zIndex = 750;
+
+  // Vector state-border overlay + regulatory-status choropleth fill, combined on the same map
+  const regStatusColor = { live: "#4caf7d", planned: "#5aa9e6", unclear: "#8b939b" };
+
+  Promise.all([
+    fetch('https://raw.githubusercontent.com/PublicaMundi/MappingAPI/master/data/geojson/us-states.json').then(r => r.json()),
+    fetch('regulatory-landscape.json').then(r => r.ok ? r.json() : []).catch(() => [])
+  ]).then(([geo, regStates]) => {
+    const regByName = {};
+    regStates.forEach(s => { regByName[s.state] = s; });
+
+    L.geoJSON(geo, {
+      style: feature => {
+        const reg = regByName[feature.properties.name];
+        return {
+          color: '#1b1e22',
+          weight: 1.8,
+          opacity: 0.9,
+          fill: !!reg,
+          fillColor: reg ? regStatusColor[reg.status] : undefined,
+          fillOpacity: reg ? 0.35 : 0
+        };
+      },
+      onEachFeature: (feature, layer) => {
+        const reg = regByName[feature.properties.name];
+        if (!reg) return;
+        const sourceLinks = reg.sources.map(src => `<a href="${src.link}" target="_blank" rel="noopener">${src.label}</a>`).join('<br>');
+        layer.bindPopup(`<strong>${reg.state}</strong> — ${reg.framework}<br><span style="font-size:12px;">${reg.detail}</span><br><br>${sourceLinks}`);
+        layer.on('mouseover', () => layer.setStyle({ fillOpacity: 0.55 }));
+        layer.on('mouseout', () => layer.setStyle({ fillOpacity: 0.35 }));
+      }
+    }).addTo(map);
+  }).catch(() => { /* falls back to the reference layer's own (thinner) borders, no regulatory fill */ });
+
+  const colors = { tesla: "#ffd23f", waymo: "#5aa9e6", zoox: "#4de8a8" };
+
+  const sites = [
+    // Tesla — unsupervised (live) cities: Austin, Dallas, Fort Worth, Houston, San Antonio, Miami, Orlando, Tampa. SF Bay Area still has a safety monitor.
+    { name: "Austin, TX", op: "tesla", coords: [30.2672, -97.7431], live: true, note: "Tesla — live, unsupervised since Aug 2025" },
+    { name: "Dallas, TX", op: "tesla", coords: [32.7767, -96.7970], live: true, note: "Tesla — live, unsupervised" },
+    { name: "Houston, TX", op: "tesla", coords: [29.7604, -95.3698], live: true, note: "Tesla — live, unsupervised" },
+    { name: "Fort Worth, TX", op: "tesla", coords: [32.7555, -97.3308], live: true, note: "Tesla — live, unsupervised since Nov 2, 2026" },
+    { name: "San Antonio, TX", op: "tesla", coords: [29.4241, -98.4936], live: true, note: "Tesla — live, unsupervised since Nov 9, 2026" },
+    { name: "Miami, FL", op: "tesla", coords: [25.7617, -80.1918], live: true, note: "Tesla — live, unsupervised since Jul 3, 2026" },
+    { name: "Orlando, FL", op: "tesla", coords: [28.5383, -81.3792], live: true, note: "Tesla — live, unsupervised since Jul 21, 2026" },
+    { name: "Tampa, FL", op: "tesla", coords: [27.9506, -82.4572], live: true, note: "Tesla — live, unsupervised since Jul 21, 2026" },
+    { name: "SF Bay Area, CA", op: "tesla", coords: [37.7749, -122.4194], live: false, note: "Tesla — live, but still with a safety monitor onboard" },
+    // Waymo (offset north to separate from Tesla markers in the same metro)
+    { name: "SF Bay Area, CA", op: "waymo", coords: [38.05, -122.4194], live: true, note: "Waymo — live paid service" },
+    { name: "Los Angeles, CA", op: "waymo", coords: [34.0522, -118.2437], live: true, note: "Waymo — live paid service" },
+    { name: "Phoenix, AZ", op: "waymo", coords: [33.70, -112.0740], live: true, note: "Waymo — live paid service" },
+    { name: "Austin, TX", op: "waymo", coords: [30.52, -97.7431], live: true, note: "Waymo — live paid service" },
+    { name: "Atlanta, GA", op: "waymo", coords: [33.7490, -84.3880], live: true, note: "Waymo — live paid service" },
+    { name: "Denver, CO", op: "waymo", coords: [39.7392, -104.9903], live: true, note: "Waymo — live, added Sep 10, 2026" },
+    { name: "San Diego, CA", op: "waymo", coords: [32.7157, -117.1611], live: true, note: "Waymo — live, added Sep 10, 2026" },
+    { name: "Tampa, FL", op: "waymo", coords: [27.9006, -82.4272], live: true, note: "Waymo — live, added Sep 10, 2026 (offset from Tesla's Tampa marker)" },
+    { name: "Miami, FL", op: "waymo", coords: [26.01, -80.1918], live: true, note: "Waymo — live paid service" },
+    { name: "Dallas, TX", op: "waymo", coords: [33.03, -96.7970], live: false, note: "Waymo — live paid service (2026)" },
+    { name: "Houston, TX", op: "waymo", coords: [30.01, -95.3698], live: true, note: "Waymo — live paid service (2026)" },
+    { name: "San Antonio, TX", op: "waymo", coords: [29.65, -98.4936], live: true, note: "Waymo — live paid service (2026)" },
+    { name: "Orlando, FL", op: "waymo", coords: [28.69, -81.3792], live: true, note: "Waymo — live paid service (2026)" },
+    { name: "Las Vegas, NV", op: "waymo", coords: [36.32, -115.1398], live: true, note: "Waymo — live paid service (2026)" },
+    { name: "Nashville, TN", op: "waymo", coords: [36.1627, -86.7816], live: true, note: "Waymo — live paid service (2026)" },
+    // Zoox
+    { name: "Las Vegas, NV", op: "zoox", coords: [36.1699, -115.1398], live: true, note: "Zoox — paid rides since Aug 10, 2026 (federal exemption Jul 30, up to 2,500 vehicles/yr); airport route since Sep 3" },
+    { name: "SF Bay Area, CA", op: "zoox", coords: [37.52, -122.4194], live: false, note: "Zoox — testing" }
+  ];
+
+  sites.forEach(s => {
+    L.circleMarker(s.coords, {
+      pane: 'markersPane',
+      radius: 8,
+      color: colors[s.op],
+      fillColor: colors[s.op],
+      fillOpacity: s.live ? 0.85 : 0.25,
+      weight: s.live ? 2 : 2,
+      dashArray: s.live ? null : "3,3"
+    }).addTo(map).bindPopup(`<strong>${s.name}</strong><br>${s.note}`);
+  });
+
+  const worldMap = L.map('world-map', { zoomControl: true, scrollWheelZoom: false }).setView([28, 75], 2.3);
+
+  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+    attribution: 'Esri, HERE, Garmin, &copy; OpenStreetMap contributors',
+    maxZoom: 16
+  }).addTo(worldMap);
+
+  L.tileLayer('https://services.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Reference/MapServer/tile/{z}/{y}/{x}', {
+    maxZoom: 16,
+    opacity: 0.6
+  }).addTo(worldMap);
+
+  const apolloCities = [
+    { name: "Wuhan, China", coords: [30.5928, 114.3055], note: "Apollo Go — largest fully driverless fleet" },
+    { name: "Beijing, China", coords: [39.9042, 116.4074], note: "Apollo Go — live service" },
+    { name: "Shanghai, China", coords: [31.2304, 121.4737], note: "Apollo Go — live service" },
+    { name: "Guangzhou, China", coords: [23.1291, 113.2644], note: "Apollo Go — live service" },
+    { name: "Shenzhen, China", coords: [22.5431, 114.0579], note: "Apollo Go — live service" },
+    { name: "Dubai, UAE", coords: [25.2048, 55.2708], note: "Apollo Go — driverless service launched" },
+    { name: "Abu Dhabi, UAE", coords: [24.4539, 54.3773], note: "Apollo Go — driverless service launched" }
+  ];
+
+  apolloCities.forEach(c => {
+    L.circleMarker(c.coords, {
+      radius: 7,
+      color: "#ff9f5a",
+      fillColor: "#ff9f5a",
+      fillOpacity: 0.85,
+      weight: 2
+    }).addTo(worldMap).bindPopup(`<strong>${c.name}</strong><br>${c.note}`);
+  });
+</script>
+
+<script data-name="BMC-Widget" data-cfasync="false" src="https://cdnjs.buymeacoffee.com/1.0.0/widget.prod.min.js" data-id="pzhvkfw2cby" data-description="Support me on Buy me a coffee!" data-message="Fuel my next big idea ☕🚀Your support helps me turn ideas into real things." data-color="#5F7FFF" data-position="Right" data-x_margin="18" data-y_margin="70"></script>
+
+</body>
+</html>

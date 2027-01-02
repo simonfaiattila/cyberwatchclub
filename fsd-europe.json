@@ -1,93 +1,123 @@
 {
-  "lastVerified": "September 17, 2026",
-  "euVoteContext": "A full EU-wide approval needs a Technical Committee on Motor Vehicles (TCMV) vote \u2014 passing requires member states representing 55% of countries and 65% of the EU population to say yes. Tesla has indicated a vote could happen as early as October 6, 2026. Until then, it's going country-by-country: once the Netherlands granted approval, other states can simply recognize it without re-testing.",
+  "lastVerified": "December 29, 2026",
+  "euVoteContext": "On Dec 15, 2026 the EU's Technical Committee on Motor Vehicles (TCMV) voted by qualified majority to approve Tesla's supervised FSD (22 member states in favor, 1 abstention; Germany and France voted yes). It is not final yet: the European Commission still has to adopt an implementing act and publish it in the Official Journal — expected around January 2027, which is when Tesla says the EU-wide rollout starts. The vote slipped twice before (Oct 6 → Dec 1 → Dec 15). Legal readings differ: the Dutch RDW says the approval is valid in all member states from Dec 15, while Sweden's agency (guidance of Dec 16) reads it more narrowly, as type approval for new vehicles only.",
   "countries": [
+    {
+      "country": "EU TCMV vote",
+      "date": "Dec 15, 2026",
+      "status": "Qualified-majority approval — 22 in favor, 1 abstained; formal Commission act + Official Journal publication still pending (expected Jan 2027)",
+      "tier": "first"
+    },
     {
       "country": "Netherlands",
       "date": "Apr 10, 2026",
-      "status": "First \u2014 full national type approval (RDW), after 18+ months of testing",
+      "status": "First — provisional national approval (RDW, Article 39); stricter driver monitoring approved Nov 16 (hands on wheel above 130 km/h)",
       "tier": "first"
     },
     {
       "country": "Lithuania",
       "date": "May 20, 2026",
-      "status": "Recognized the Dutch approval directly, no new testing",
+      "status": "Recognized the Dutch approval",
       "tier": "recognized"
     },
     {
       "country": "Estonia",
-      "date": "May 29, 2026",
-      "status": "Recognized the Dutch approval; rollout followed within days",
-      "tier": "recognized"
-    },
-    {
-      "country": "Sweden",
-      "date": "May 22, 2026",
-      "status": "Subscription live \u2014 despite a Transport Agency investigator publicly flagging concern that FSD exceeds posted speed limits",
-      "tier": "recognized"
-    },
-    {
-      "country": "Germany",
-      "date": "May 22, 2026",
-      "status": "Subscription live via software update, in parallel with Sweden",
+      "date": "May 2026",
+      "status": "Recognized the Dutch approval",
       "tier": "recognized"
     },
     {
       "country": "Denmark",
-      "date": "Jun 9, 2026",
-      "status": "Approved after its own technical review \u2014 one of the more skeptical regulators going in",
+      "date": "Jun 2026",
+      "status": "Approved after its own technical review",
       "tier": "recognized"
     },
     {
       "country": "Belgium",
-      "date": "Jun 11, 2026",
-      "status": "Flanders' mobility minister accepted the provisional approval region-wide",
+      "date": "Jun 2026",
+      "status": "Recognized the Dutch approval",
+      "tier": "recognized"
+    },
+    {
+      "country": "Slovenia",
+      "date": "Sep 7, 2026",
+      "status": "Approved",
+      "tier": "recognized"
+    },
+    {
+      "country": "Czechia",
+      "date": "Sep 21, 2026",
+      "status": "Approved",
+      "tier": "recognized"
+    },
+    {
+      "country": "Croatia",
+      "date": "Sep 29, 2026",
+      "status": "Approved",
+      "tier": "recognized"
+    },
+    {
+      "country": "Slovakia",
+      "date": "Oct 16, 2026",
+      "status": "Approved",
+      "tier": "recognized"
+    },
+    {
+      "country": "Latvia",
+      "date": "Oct 26, 2026",
+      "status": "Approved",
       "tier": "recognized"
     },
     {
       "country": "Finland",
-      "date": "Not yet approved (as of late Jun 2026)",
-      "status": "~6,500 FSD-equipped cars already on Finnish roads in regulatory limbo; considering approval ahead of the EU's October vote",
-      "tier": "pending"
-    },
-    {
-      "country": "Slovenia",
-      "date": "Sep 8, 2026",
-      "status": "Sixth country to approve \u2014 ended a two-month approval drought, same day Musk teased 'hopefully soon in Europe too'",
+      "date": "Early Nov 2026",
+      "status": "Approved — 11th country",
       "tier": "recognized"
     },
     {
-      "country": "France",
-      "date": "Testing since Jul 2026",
-      "status": "Two FSD-equipped cars in active government testing after a 'constructive exchange' with Musk over earlier safety concerns \u2014 not yet approved",
+      "country": "Italy",
+      "date": "Nov 20, 2026",
+      "status": "12th country and the first of the EU's big four; priced at €99/month incl. VAT. Raised national population coverage from ~15.5% to ~29%",
+      "tier": "recognized"
+    },
+    {
+      "country": "Germany, France",
+      "date": "Voted yes Dec 15",
+      "status": "Had not approved nationally as of late Nov (France announced Dec 4 it would vote yes after its own tests); now covered by the EU-level vote once the Commission act is published",
+      "tier": "pending"
+    },
+    {
+      "country": "Spain",
+      "date": "Not yet",
+      "status": "Had not approved nationally as of Nov 22, 2026",
       "tier": "pending"
     }
   ],
   "skepticism": {
-    "title": "EU regulators are more skeptical than Tesla's messaging suggests",
-    "note": "Reuters obtained internal EU regulator correspondence showing sustained skepticism toward FSD's safety claims \u2014 including a Swedish Transport Agency investigator who said he was \"quite surprised\" FSD was allowed to exceed posted speed limits, and other regulators objecting to Tesla's strategy of encouraging owners to lobby their own governments. Musk's Q2\u2013Q3 2026 EU-wide approval timeline now looks ambitious against that backdrop.",
+    "title": "Approval is conditional and regulators remain divided",
+    "note": "Earlier reporting (Reuters) showed sustained skepticism inside EU regulators about FSD's safety claims, and Norway (outside the EU) criticized the system's tendency to exceed speed limits. The Dec 15 vote is a clear step, but the formal Commission decision is still pending and member states are reading its scope differently (RDW: valid everywhere from Dec 15; Sweden: new-vehicle type approval only). The rollout is HW4 cars only, supervised — the driver stays responsible.",
     "link": "https://thenextweb.com/news/tesla-fsd-eu-skepticism-regulator-records"
   },
   "sources": [
+    {
+      "label": "EU committee vote, Dec 15 (Electrek)",
+      "link": "https://electrek.co/"
+    },
+    {
+      "label": "Country-by-country FSD Europe tracker (notateslaapp)",
+      "link": "https://www.notateslaapp.com/"
+    },
     {
       "label": "Netherlands: first national FSD approval, Apr 10",
       "link": "https://electrek.co/?p=445084"
     },
     {
-      "label": "Country-by-country approval timeline (8 weeks, 5 countries)",
+      "label": "Approval timeline background",
       "link": "https://eleport.com/tesla-fsd-europe/"
     },
     {
       "label": "Cross-border FSD behavior between approved countries",
       "link": "https://www.basenor.com/blogs/news/tesla-fsd-now-works-across-european-borders-what-to-know"
-    },
-    {
-      "label": "Finland weighing approval ahead of EU vote",
-      "link": "https://www.basenor.com/blogs/news/finland-may-approve-tesla-fsd-before-eus-october-decision"
-    },
-    {
-      "label": "Slovenia approval + possible Oct 6 EU-wide vote",
-      "link": "https://www.basenor.com/blogs/news/tesla-fsd-supervised-approved-in-slovenia-eu-rollout-builds"
     }
   ]
 }
